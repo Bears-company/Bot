@@ -17,9 +17,37 @@
   }
   :root:not([data-theme="light"]) { color-scheme: dark; }
   :root[data-theme="light"] {
-    --bg:#F6F1E4; --surface:#FFFDF8; --surface2:#EEE5D0; --line:#E1D5B7;
-    --honey:#A9721F; --honey-soft:#C6902F; --forest:#4F7A61; --ink:#2B2318; --ink-dim:#8A7A5F; --danger:#A6512F; --robux:#2E8A5B;
+    --bg:#F8F3E7; --surface:#FFFEFA; --surface2:#F1E9D5; --line:#E6DABB;
+    --honey:#AD7620; --honey-soft:#CB9636; --forest:#4C7A5E; --ink:#27201A; --ink-dim:#8A7A60; --danger:#A8512E; --robux:#2C8957;
   }
+  :root[data-theme="light"] .balance-card,
+  :root[data-theme="light"] .item-card,
+  :root[data-theme="light"] .withdraw-box, :root[data-theme="light"] .admin-add-box,
+  :root[data-theme="light"] .admin-item,
+  :root[data-theme="light"] .request-row,
+  :root[data-theme="light"] .shop-admin-row {
+    box-shadow: 0 1px 2px rgba(120,95,40,0.06), 0 10px 22px -18px rgba(120,95,40,0.22);
+  }
+
+  /* ---------- winter atmosphere ---------- */
+  :root { --snow:#ffffff; --frost:rgba(150,190,235,0.13); }
+  :root[data-theme="light"] { --snow:#dcebfa; --frost:rgba(120,165,215,0.2); }
+  html body { background-image: radial-gradient(ellipse 90% 320px at 50% 0, var(--frost), transparent 70%); background-repeat:no-repeat; }
+  #snowCanvas { position:fixed; inset:0; width:100%; height:100%; pointer-events:none; z-index:4; }
+  header.top::before { content:""; position:absolute; top:0; left:0; right:0; height:9px; pointer-events:none;
+    background-image: radial-gradient(circle, #ff6b6b 0 3px, transparent 4px), radial-gradient(circle, #ffd86b 0 3px, transparent 4px),
+                      radial-gradient(circle, #6bd99a 0 3px, transparent 4px), radial-gradient(circle, #6bb4ff 0 3px, transparent 4px);
+    background-size: 88px 9px; background-position: 0 0, 22px 0, 44px 0, 66px 0; background-repeat: repeat-x;
+    animation: lights-twinkle 2.4s ease-in-out infinite; }
+  @keyframes lights-twinkle { 0%,100% { opacity:1; } 50% { opacity:0.45; } }
+  .balance-card::before { content:""; position:absolute; top:0; left:0; right:0; height:16px; pointer-events:none; opacity:0.9;
+    background-image: radial-gradient(circle at 10% 0, var(--snow) 0 10px, transparent 11px), radial-gradient(circle at 28% 0, var(--snow) 0 7px, transparent 8px),
+                      radial-gradient(circle at 50% 0, var(--snow) 0 11px, transparent 12px), radial-gradient(circle at 71% 0, var(--snow) 0 8px, transparent 9px),
+                      radial-gradient(circle at 90% 0, var(--snow) 0 10px, transparent 11px); }
+  body.no-winter #snowCanvas, body.no-winter header.top::before, body.no-winter .balance-card::before { display:none; }
+  html body.no-winter { background-image:none; }
+  #snowToggle.off { opacity:0.4; }
+  @media (prefers-reduced-motion: reduce) { header.top::before { animation:none; } }
   html { scroll-padding-top: env(safe-area-inset-top,0px); height:100%; }
   * { box-sizing: border-box; }
   body { margin:0; height:100%; background: var(--bg); color: var(--ink); overflow-x:hidden;
@@ -28,13 +56,13 @@
   .row1, .row2, .icon-picker-row, .grant-controls, .nick-line, .quick-amounts { min-width:0; }
   .row1 > *, .row2 > *, .icon-picker-row > *, .grant-controls > * { min-width:0; }
   select, input { min-width:0; max-width:100%; }
-  header.top { padding: 18px 20px 14px; display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid var(--line); }
+  header.top { position:relative; padding: 20px 20px 14px; display:flex; flex-wrap:wrap; gap:8px; align-items:center; justify-content:space-between; border-bottom:1px solid var(--line); }
   .brand { display:flex; align-items:center; gap:10px; }
   .brand .mark { width:34px; height:34px; border-radius:10px; background: linear-gradient(160deg, var(--honey-soft), var(--honey)); display:flex; align-items:center; justify-content:center; font-size:18px; }
   .brand-text { font-family:"Fraunces", serif; font-weight:600; font-size:1.05rem; letter-spacing:0.2px; }
   .brand-text small { display:block; font-family:-apple-system,sans-serif; font-weight:400; font-size:0.68rem; color:var(--ink-dim); }
   .admin-pill { font-size:0.68rem; padding:4px 9px; border-radius:20px; background:var(--surface2); color:var(--honey-soft); border:1px solid var(--line); }
-  .theme-toggle { width:34px; height:34px; border-radius:10px; border:1px solid var(--line); background:var(--surface);
+  .theme-toggle { width:32px; height:32px; border-radius:10px; border:1px solid var(--line); background:var(--surface);
     color:var(--ink); font-size:1rem; cursor:pointer; display:flex; align-items:center; justify-content:center; }
   .theme-toggle:active { transform: scale(0.94); }
 
@@ -47,7 +75,7 @@
   .balance-card { margin:14px 20px 6px; padding:24px 22px 22px; border-radius:22px;
     background: linear-gradient(155deg, var(--surface2), var(--surface)); border:1px solid var(--line); position:relative; overflow:hidden;
     box-shadow: 0 1px 2px rgba(0,0,0,0.14), 0 14px 30px -20px rgba(0,0,0,0.5); }
-  .balance-card::after { content:"🐾"; position:absolute; right:-8px; bottom:-20px; font-size:5.8rem; opacity:0.07; transform:rotate(-12deg); color:var(--honey); }
+  .balance-card::after { content:"❄️"; position:absolute; right:-8px; bottom:-20px; font-size:5.8rem; opacity:0.07; transform:rotate(-12deg); color:var(--honey); }
   .balance-label { font-size:0.78rem; color:var(--ink-dim); }
   .balance-value { font-family:"Fraunces", serif; font-size:2.5rem; font-weight:600; margin-top:4px; display:flex; align-items:baseline; gap:8px; }
   .balance-value .robux-glyph { font-size:1.5rem; color:var(--robux); font-family:-apple-system,sans-serif; }
@@ -219,18 +247,49 @@
   .grant-row .nick-line .bal { font-weight:400; color:var(--robux); font-size:0.8rem; }
   .grant-row .grant-controls { display:flex; gap:8px; }
   .grant-row .grant-controls input { flex:1; background:var(--surface2); border:1px solid var(--line); border-radius:10px; padding:8px 10px; color:var(--ink); }
+
+  /* ===== Telegram-стиль ===== */
+  :root { --bg:#0F0F10; --surface:#1C1C1E; --surface2:#2C2C2E; --line:#303033; --honey:#2B87E3; --honey-soft:#4EA4F6; --ink:#FFFFFF; --ink-dim:#8E8E93; }
+  :root[data-theme="light"] { --bg:#EFEFF4; --surface:#FFFFFF; --surface2:#F0F0F3; --line:#E0E0E5; --honey:#2481CC; --honey-soft:#3390EC; --ink:#000000; --ink-dim:#707579; }
+  .brand-text, .section-title, .balance-value { font-family:-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-weight:700; }
+  .item-action, .shop-chip.active { color:#fff; box-shadow:none; }
+  .shop-chip { border-color:transparent; }
+  .balance-card { text-align:center; border:none; box-shadow:none; background:var(--surface); }
+  .balance-value { justify-content:center; }
+  main { padding-left:12px; padding-right:12px; }
+  #shopList, #sellList { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:10px; }
+  #shopList .empty, #sellList .empty { grid-column:1 / -1; }
+  #shopList .item-card, #sellList .item-card { position:relative; overflow:hidden; flex-direction:column; align-items:stretch; gap:8px; margin:0;
+    padding:14px 10px 10px; border:none; border-radius:16px; box-shadow:none; text-align:center;
+    background: radial-gradient(circle at 50% 28%, hsl(var(--h) 75% 60% / .34), transparent 62%), var(--surface); }
+  #shopList .item-icon, #sellList .item-icon { width:92px; height:92px; margin:4px auto 0; border-radius:22px; background:transparent;
+    font-size:3.6rem; filter:drop-shadow(0 8px 10px rgba(0,0,0,.25)); }
+  #shopList .item-body, #sellList .item-body { flex:1; }
+  #shopList .item-name, #sellList .item-name { overflow-wrap:anywhere; line-height:1.25; }
+  #shopList .item-badges-row, #sellList .item-badges-row { justify-content:center; margin-top:5px; }
+  #shopList .stock-note { position:absolute; top:16px; right:-34px; width:126px; transform:rotate(45deg);
+    margin:0; padding:3px 0; font-size:.6rem; font-weight:700; color:#fff; background:var(--honey-soft); }
+  #shopList .stock-note.low { background:#E5484D; }
+  #shopList .item-card-actions, #sellList .item-card-actions { align-items:stretch; gap:8px; }
+  #shopList .qty-stepper, #sellList .qty-stepper { justify-content:center; gap:6px; }
+  #shopList .item-action, #sellList .item-action { width:100%; padding:10px 4px; border:none; font-size:.8rem; white-space:normal;
+    background:var(--honey-soft); color:#fff; }
 </style>
 </head>
 <body>
+<canvas id="snowCanvas"></canvas>
 <div class="app">
   <header class="top">
     <div class="brand">
-      <div class="mark">🐻</div>
+      <div class="mark">🐻‍❄️</div>
       <div class="brand-text">BEARS COMPANY<small>Ринок для своїх</small></div>
     </div>
     <div style="display:flex; align-items:center; gap:8px;">
       <span class="admin-pill" id="adminPill" style="display:none">Адмін</span>
+      <button class="theme-toggle" id="snowToggle" aria-label="Зимовий режим">❄️</button>
+      <button class="theme-toggle" id="musicToggle" aria-label="Музика">🔇</button>
       <button class="theme-toggle" id="themeToggle" aria-label="Змінити тему">🌙</button>
+      <audio id="bgmAudio" src="bgm.mp3" loop preload="auto" playsinline></audio>
     </div>
   </header>
 
@@ -469,7 +528,7 @@
 
   <div class="modal-overlay" id="nickGate">
     <div class="modal-box">
-      <div style="font-family:'Fraunces',serif; font-size:1.2rem; font-weight:600; margin-bottom:6px;">🐻 Вкажіть свій нік у Roblox</div>
+      <div style="font-family:'Fraunces',serif; font-size:1.2rem; font-weight:600; margin-bottom:6px;">🐻‍❄️ Вкажіть свій нік у Roblox</div>
       <div class="modal-msg" style="margin-bottom:14px;">Він потрібен, щоб адмін знав, кому купувати/продавати та видавати Robux. Без ніку купівля й продаж недоступні.</div>
       <div class="field" style="margin-bottom:14px;">
         <input type="text" id="nickGateInput" placeholder="наприклад, CoolBear123" maxlength="40">
@@ -604,10 +663,12 @@
       var disabled = (disableCheck ? disableCheck(item, qty) : false) || outOfStock;
       var row = document.createElement("div");
       row.className = "item-card";
+      var hue = 0; String(item.id).split("").forEach(function(c){ hue = (hue * 31 + c.charCodeAt(0)) % 360; });
+      row.style.setProperty("--h", hue);
       var stockHtml = "";
       if (isBuyList && typeof item.stock === "number"){
-        stockHtml = outOfStock ? '<div class="stock-note low">Немає в наявності</div>' :
-          (item.stock <= 10 ? '<div class="stock-note low">Залишилось: ' + item.stock + '</div>' : '<div class="stock-note">В наявності: ' + item.stock + '</div>');
+        stockHtml = outOfStock ? '<div class="stock-note low">Немає</div>' :
+          (item.stock <= 10 ? '<div class="stock-note low">Лишилось: ' + item.stock + '</div>' : '<div class="stock-note">Склад: ' + item.stock + '</div>');
       }
       row.innerHTML =
         '<div class="item-icon">' + iconHtml(item.icon) + '</div>' +
@@ -631,7 +692,9 @@
       function refreshRow(){
         var q = qtyState[item.id] || 1;
         qtyValEl.textContent = q;
-        priceEl.textContent = "◆ " + fmt(item.price * q) + " Robux" + (q > 1 ? " (" + fmt(item.price) + " × " + q + ")" : "");
+        priceEl.textContent = fmt(item.price) + " × " + q;
+        priceEl.style.display = q > 1 ? "" : "none";
+        actionBtn.textContent = outOfStock ? "Немає" : actionLabel + " ◆ " + fmt(item.price * q);
         minusBtn.disabled = q <= 1;
         plusBtn.disabled = outOfStock || q >= maxQty;
         var rowDisabled = outOfStock || (disableCheck ? disableCheck(item, q) : false);
@@ -1172,25 +1235,28 @@
     catch(e){ document.execCommand("copy"); showToast("Посилання скопійовано"); }
   });
 
+  var referralInFlight = false; // only prevents overlapping calls, not retries
   function processReferralIfAny(){
-    if (localMode || !db || !startParam) return;
+    if (localMode || !db || !startParam || referralInFlight) return;
     if (startParam === uid) return; // no self-referrals
+    referralInFlight = true;
     db.collection("referrals").doc(uid).get().then(function(snap){
-      if (snap.exists) return; // already credited once, never again
+      if (snap.exists){ referralInFlight = false; return; } // already credited once, never again — stop retrying
       var referrerUid = startParam;
       db.collection("wallets").doc(referrerUid).get().then(function(rsnap){
-        if (!rsnap.exists) return; // referrer doesn't exist, ignore
+        if (!rsnap.exists){ console.warn("[referral] referrer wallet not found:", referrerUid); referralInFlight = false; return; }
         var rdata = rsnap.data() || {};
         var reward = referralReward || 0;
-        if (reward <= 0) return;
+        if (reward <= 0){ console.warn("[referral] reward is 0 — will retry once it's configured"); referralInFlight = false; return; }
         var newBalance = r3((rdata.balance || 0) + reward);
         db.collection("wallets").doc(referrerUid).set({ balance: newBalance, robloxNick: rdata.robloxNick || "", tgUsername: rdata.tgUsername || "" })
           .then(function(){
             logBalanceChange(referrerUid, reward, "Реферал: запросив гравця");
             return db.collection("referrals").doc(uid).set({ referrerUid: referrerUid, referredUid: uid, reward: reward, at: Date.now() });
-          }).catch(function(){});
-      }).catch(function(){});
-    }).catch(function(){});
+          }).then(function(){ referralInFlight = false; })
+          .catch(function(e){ console.error("[referral] failed to credit referrer:", e); referralInFlight = false; });
+      }).catch(function(e){ console.error("[referral] failed to read referrer wallet:", e); referralInFlight = false; });
+    }).catch(function(e){ console.error("[referral] failed to check referrals doc:", e); referralInFlight = false; });
   }
 
   function persistWallet(){
@@ -1507,6 +1573,106 @@
     try { saved = localStorage.getItem("bears_company_theme"); } catch(e){}
     if (saved === "light" || saved === "dark") applyTheme(saved);
   })();
+
+  (function(){
+    var canvas = document.getElementById("snowCanvas"), ctx = canvas.getContext("2d");
+    var btn = document.getElementById("snowToggle");
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var on = !reduce;
+    try { var s = localStorage.getItem("bears_company_winter"); if (s === "off") on = false; else if (s === "on") on = true; } catch(e){}
+    var flakes = [], W = 0, H = 0, raf = null;
+    function resize(){
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      W = window.innerWidth; H = window.innerHeight;
+      canvas.width = W * dpr; canvas.height = H * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    function makeFlake(initial){
+      return { x: Math.random() * W, y: initial ? Math.random() * H : -10, r: 1 + Math.random() * 2.6,
+               vy: 0.4 + Math.random() * 1.1, vx: (Math.random() - 0.5) * 0.4, ph: Math.random() * 6.28, o: 0.35 + Math.random() * 0.5 };
+    }
+    function init(){
+      resize();
+      var n = Math.round(Math.min(70, W * H / 14000));
+      flakes = []; for (var i = 0; i < n; i++) flakes.push(makeFlake(true));
+    }
+    function frame(){
+      ctx.clearRect(0, 0, W, H);
+      var light = document.documentElement.getAttribute("data-theme") === "light";
+      for (var i = 0; i < flakes.length; i++){
+        var f = flakes[i];
+        f.ph += 0.01; f.x += f.vx + Math.sin(f.ph) * 0.35; f.y += f.vy;
+        if (f.y > H + 10){ flakes[i] = makeFlake(false); continue; }
+        if (f.x < -10) f.x = W + 10; else if (f.x > W + 10) f.x = -10;
+        ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, 6.283);
+        ctx.fillStyle = light ? "rgba(110,160,215," + Math.min(1, f.o + 0.2) + ")" : "rgba(255,255,255," + f.o + ")";
+        ctx.fill();
+      }
+      raf = requestAnimationFrame(frame);
+    }
+    function start(){ if (!raf) raf = requestAnimationFrame(frame); }
+    function stop(){ if (raf) cancelAnimationFrame(raf); raf = null; ctx.clearRect(0, 0, W, H); }
+    function apply(){
+      document.body.classList.toggle("no-winter", !on);
+      btn.classList.toggle("off", !on);
+      if (on) start(); else stop();
+    }
+    btn.addEventListener("click", function(){
+      on = !on;
+      try { localStorage.setItem("bears_company_winter", on ? "on" : "off"); } catch(e){}
+      apply();
+      showToast(on ? "Зимовий режим увімкнено ❄️" : "Зимовий режим вимкнено");
+    });
+    document.addEventListener("visibilitychange", function(){ if (document.hidden) stop(); else if (on) start(); });
+    window.addEventListener("resize", function(){ init(); });
+    init(); apply();
+  })();
+
+  (function(){
+    var audio = document.getElementById("bgmAudio");
+    var btn = document.getElementById("musicToggle");
+    // Музика увімкнена за замовчуванням; вимикається лише якщо гравець сам її вимкнув
+    var wanted = true;
+    try { if (localStorage.getItem("bears_company_music") === "off") wanted = false; } catch(e){}
+    var resumeAfterHidden = false;
+    audio.volume = 0.45;
+    function setBtn(playing){ btn.textContent = playing ? "🎵" : "🔇"; }
+    function tryPlay(){
+      var p = audio.play();
+      if (p && p.then){
+        p.then(function(){ setBtn(true); removeGestureListeners(); })
+         .catch(function(){ setBtn(false); });
+      }
+    }
+    // Браузери блокують звук без дотику, тому якщо автостарт не дозволили,
+    // музика почнеться з першого ж дотику будь-де в застосунку.
+    function onFirstGesture(e){
+      if (e.target && e.target.closest && e.target.closest("#musicToggle")) return;
+      if (wanted && audio.paused) tryPlay();
+    }
+    var gestureEvents = ["pointerdown", "touchstart", "click", "keydown"];
+    function addGestureListeners(){ gestureEvents.forEach(function(ev){ document.addEventListener(ev, onFirstGesture, true); }); }
+    function removeGestureListeners(){ gestureEvents.forEach(function(ev){ document.removeEventListener(ev, onFirstGesture, true); }); }
+
+    btn.addEventListener("click", function(){
+      if (audio.paused){
+        wanted = true;
+        audio.play().then(function(){ setBtn(true); removeGestureListeners(); try { localStorage.setItem("bears_company_music","on"); } catch(e){} })
+          .catch(function(){ showToast("Не вдалося увімкнути музику — перевірте, що файл bgm.mp3 лежить поруч з index.html"); });
+      } else {
+        wanted = false; audio.pause(); setBtn(false); removeGestureListeners();
+        try { localStorage.setItem("bears_company_music","off"); } catch(e){}
+      }
+    });
+
+    // Пауза, коли застосунок згорнуто, і продовження, коли гравець повернувся
+    document.addEventListener("visibilitychange", function(){
+      if (document.hidden){ resumeAfterHidden = !audio.paused; if (resumeAfterHidden) audio.pause(); }
+      else if (resumeAfterHidden && wanted){ audio.play().catch(function(){}); resumeAfterHidden = false; }
+    });
+
+    if (wanted){ addGestureListeners(); tryPlay(); }
+  })();
   document.getElementById("addBuyBtn").addEventListener("click", function(){ addNewItem("shop_buy", "newBuyIcon", "newBuyName", "newBuyPrice", "newBuyShop", "newBuyIconData", "newBuyStock", "newBuyBadgePicker"); });
   document.getElementById("addSellBtn").addEventListener("click", function(){ addNewItem("shop_sell", "newSellIcon", "newSellName", "newSellPrice", "newSellShop", "newSellIconData", null, "newSellBadgePicker"); });
   document.getElementById("addShopBtn").addEventListener("click", addNewShop);
@@ -1609,6 +1775,7 @@
       }
       var input = document.getElementById("referralRewardInput");
       if (input && document.activeElement !== input) input.value = referralReward || "";
+      if (wallet.robloxNick) processReferralIfAny();
     }, function(){});
 
     db.collection("shops").onSnapshot(function(snap){
@@ -1636,6 +1803,7 @@
       document.getElementById("robloxNick").value = wallet.robloxNick;
       renderAll();
       checkNickGate();
+      if (wallet.robloxNick) processReferralIfAny();
     }, function(){});
 
     db.collection("inventory").where("uid","==",uid).onSnapshot(function(snap){
