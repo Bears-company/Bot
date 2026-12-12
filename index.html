@@ -257,23 +257,55 @@
   .balance-card { text-align:center; border:none; box-shadow:none; background:var(--surface); }
   .balance-value { justify-content:center; }
   main { padding-left:12px; padding-right:12px; }
-  #shopList, #sellList { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:10px; }
+  #shopList, #sellList { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:12px; }
   #shopList .empty, #sellList .empty { grid-column:1 / -1; }
-  #shopList .item-card, #sellList .item-card { position:relative; overflow:hidden; flex-direction:column; align-items:stretch; gap:8px; margin:0;
-    padding:14px 10px 10px; border:none; border-radius:16px; box-shadow:none; text-align:center;
-    background: radial-gradient(circle at 50% 28%, hsl(var(--h) 75% 60% / .34), transparent 62%), var(--surface); }
-  #shopList .item-icon, #sellList .item-icon { width:92px; height:92px; margin:4px auto 0; border-radius:22px; background:transparent;
-    font-size:3.6rem; filter:drop-shadow(0 8px 10px rgba(0,0,0,.25)); }
-  #shopList .item-body, #sellList .item-body { flex:1; }
-  #shopList .item-name, #sellList .item-name { overflow-wrap:anywhere; line-height:1.25; }
-  #shopList .item-badges-row, #sellList .item-badges-row { justify-content:center; margin-top:5px; }
-  #shopList .stock-note { position:absolute; top:16px; right:-34px; width:126px; transform:rotate(45deg);
-    margin:0; padding:3px 0; font-size:.6rem; font-weight:700; color:#fff; background:var(--honey-soft); }
-  #shopList .stock-note.low { background:#E5484D; }
-  #shopList .item-card-actions, #sellList .item-card-actions { align-items:stretch; gap:8px; }
-  #shopList .qty-stepper, #sellList .qty-stepper { justify-content:center; gap:6px; }
-  #shopList .item-action, #sellList .item-action { width:100%; padding:10px 4px; border:none; font-size:.8rem; white-space:normal;
-    background:var(--honey-soft); color:#fff; }
+  #shopList .item-card, #sellList .item-card { position:relative; overflow:hidden; flex-direction:column; align-items:stretch; gap:0; margin:0;
+    padding:6px 6px 10px; border:none; border-radius:20px; box-shadow:none; background:var(--surface); }
+  #shopList .item-icon, #sellList .item-icon { width:100%; height:112px; border-radius:15px; font-size:3.4rem; overflow:hidden;
+    background: linear-gradient(145deg, hsl(var(--h) 80% 62%), hsl(calc(var(--h) + 40) 75% 42%)); }
+  #shopList .item-icon img, #sellList .item-icon img { object-fit:contain; padding:8px; }
+  #shopList .item-body, #sellList .item-body { flex:1; padding:10px 6px 8px; text-align:left; }
+  #shopList .item-name, #sellList .item-name { font-size:.9rem; line-height:1.25; overflow-wrap:anywhere; }
+  #shopList .item-badges-row, #sellList .item-badges-row { margin:6px 0 0; }
+  #shopList .item-meta, #sellList .item-meta { margin-top:6px; font-size:1rem; font-weight:800; color:var(--ink); }
+  #shopList .stock-note { margin-top:2px; font-size:.7rem; color:var(--ink-dim); }
+  #shopList .stock-note.low { color:#E5484D; font-weight:700; }
+  #shopList .item-card-actions, #sellList .item-card-actions { display:grid; grid-template-columns:auto 1fr; align-items:center; gap:8px; padding:0 4px; }
+  #shopList .qty-stepper, #sellList .qty-stepper { background:var(--surface2); border-radius:12px; padding:2px; }
+  #shopList .qty-stepper button, #sellList .qty-stepper button { border:none; background:transparent; }
+  #shopList .item-action, #sellList .item-action { width:100%; padding:9px 4px; font-size:.82rem; background:var(--honey-soft); color:#fff; }
+  #shopList .item-action.secondary, #sellList .item-action.secondary { background:rgba(51,144,236,.16); color:var(--honey-soft); }
+  #shopList .item-action:disabled { background:var(--surface2); color:var(--ink-dim); opacity:1; }
+  .admin-subtabs { display:flex; gap:8px; overflow-x:auto; padding:2px 0 12px; scrollbar-width:none; }
+  .admin-subtabs::-webkit-scrollbar { display:none; }
+  .admin-subtabs:empty { display:none; }
+  .sub-count { display:inline-block; min-width:18px; padding:0 5px; margin-left:4px; border-radius:9px; background:#E5484D; color:#fff; font-size:.7rem; line-height:18px; text-align:center; }
+  .admin-panel { display:none; }
+  .admin-panel.active { display:block; }
+  .add-details { margin-top:10px; }
+  .add-details > summary { cursor:pointer; list-style:none; padding:12px; border-radius:14px; text-align:center; font-weight:700; background:var(--honey-soft); color:#fff; }
+  .add-details > summary::-webkit-details-marker { display:none; }
+  .add-details[open] > summary { margin-bottom:10px; }
+  .add-details .admin-add-box > label:first-child { display:none; }
+  .item-badge { background:linear-gradient(180deg, color-mix(in srgb, var(--bc, #8C7D63) 80%, #fff), var(--bc, #8C7D63)); border-radius:999px;
+    padding:3px 9px; font-size:.66rem; letter-spacing:.2px; box-shadow:inset 0 1px 0 rgba(255,255,255,.35), 0 3px 8px -3px var(--bc, #8C7D63); }
+  #shopList .item-badges-row, #sellList .item-badges-row { position:absolute; top:14px; left:14px; right:44px; margin:0; z-index:2; pointer-events:none; }
+  .color-picker { display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
+  .cp-sw { width:26px; height:26px; border-radius:50%; border:2px solid transparent; padding:0; cursor:pointer; }
+  .cp-sw.active { box-shadow:0 0 0 2px var(--surface), 0 0 0 4px var(--ink); }
+  .cp-custom { width:30px; height:30px; padding:0; border:2px dashed var(--ink-dim); border-radius:50%; background:none; cursor:pointer; overflow:hidden; }
+  .cp-custom.active { border-style:solid; box-shadow:0 0 0 2px var(--surface), 0 0 0 4px var(--ink); }
+  .badge-admin-row { flex-wrap:wrap; }
+  .admin-item { padding:0; overflow:hidden; }
+  .admin-item-head { display:flex; align-items:center; gap:10px; width:100%; padding:10px 12px; background:none; border:none; color:var(--ink); font:inherit; text-align:left; cursor:pointer; }
+  .ai-icon { width:38px; height:38px; border-radius:10px; display:grid; place-items:center; font-size:1.4rem; background:var(--surface2); overflow:hidden; flex-shrink:0; }
+  .ai-icon img { width:100%; height:100%; object-fit:cover; }
+  .ai-name { flex:1; min-width:0; font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .ai-price { color:var(--robux); font-weight:700; font-size:.85rem; white-space:nowrap; }
+  .ai-chev { color:var(--ink-dim); font-size:1.4rem; transition:transform .2s; }
+  .admin-item.open .ai-chev { transform:rotate(90deg); }
+  .admin-item-body { display:none; padding:2px 14px 14px; }
+  .admin-item.open .admin-item-body { display:block; }
 </style>
 </head>
 <body>
@@ -334,13 +366,13 @@
 
     <section id="screen-withdraw" class="screen">
       <div class="section-title">Вивід</div>
-      <div class="section-sub">Подайте заявку адміну на видачу предмета в Roblox</div>
+      <div class="section-sub">Подайте заявку — адмін купить ваш гейм-пас у Roblox і Robux надійдуть вам</div>
       <div class="withdraw-box">
         <div class="field" style="margin-bottom:0;">
           <label for="robloxNick">Нік у Roblox</label>
           <input type="text" id="robloxNick" placeholder="наприклад, CoolBear123" maxlength="40">
         </div>
-        <div class="hint">Вкажіть свій нік перед подачею заявки — він збережеться для наступних разів.</div>
+        <div class="hint">Вкажіть свій нік перед подачею заявки — він збережеться для наступних разів. Гейм-пас у Roblox створюєте ви самі, адмін його купує.</div>
       </div>
 
       <div class="history-title">🔗 Запросіть друга</div>
@@ -352,14 +384,52 @@
         <button class="item-action secondary" id="copyReferralBtn" style="width:100%; margin-top:10px;">Скопіювати посилання</button>
       </div>
 
-      <div class="history-title">💰 Вивід Robux (від 30 шт)</div>
+      <div class="history-title">💸 Вивід коштів</div>
       <div class="withdraw-box">
-        <div class="field" style="margin-bottom:10px;">
-          <label for="robuxWithdrawAmount">Скільки Robux вивести</label>
-          <input type="text" inputmode="decimal" id="robuxWithdrawAmount" placeholder="від 30">
+        <div style="display:flex; gap:8px; margin-bottom:12px;">
+          <button class="shop-chip active" id="wmStars" style="flex:1;">⭐ Зірки</button>
+          <button class="shop-chip" id="wmRobux" style="flex:1;">💰 Robux</button>
         </div>
-        <div class="hint" id="gamepassHint">Мінімум для виводу — 30 Robux.</div>
-        <button class="item-action" id="robuxWithdrawBtn" style="margin-top:4px; width:100%;">Подати заявку на вивід</button>
+
+        <div id="wpStars">
+          <div class="field" style="margin-bottom:10px;">
+            <label for="starsRecipient">Telegram-юзернейм отримувача</label>
+            <input type="text" id="starsRecipient" placeholder="@username" maxlength="33" autocapitalize="off" autocorrect="off">
+          </div>
+          <div class="field" style="margin-bottom:10px;">
+            <label for="starsAmount">Скільки зірок вивести</label>
+            <input type="text" inputmode="numeric" id="starsAmount" placeholder="від 50">
+          </div>
+          <div class="hint" id="starsHint">Мінімум — 50 зірок.</div>
+          <button class="item-action" id="starsWithdrawBtn" style="margin-top:4px; width:100%;">Подати заявку на вивід зірок</button>
+        </div>
+
+        <div id="wpRobux" style="display:none;">
+          <div class="field" style="margin-bottom:10px;">
+            <label for="robuxWithdrawAmount">Скільки Robux отримати</label>
+            <input type="text" inputmode="decimal" id="robuxWithdrawAmount" placeholder="від 30">
+          </div>
+          <div class="field" style="margin-bottom:10px;">
+            <label for="gamepassRef">ID гейм-пасу або посилання на плейс</label>
+            <input type="text" id="gamepassRef" placeholder="наприклад, 2052545151 або посилання" maxlength="200" autocapitalize="off" autocorrect="off">
+          </div>
+          <div class="hint" id="gamepassHint">Мінімум для виводу — 30 Robux. Нік у Roblox візьметься з поля вище.</div>
+          <button class="item-action" id="robuxWithdrawBtn" style="margin-top:4px; width:100%;">Подати заявку на вивід Robux</button>
+
+          <details style="margin-top:14px; font-size:.85rem; line-height:1.5;">
+            <summary style="cursor:pointer; font-weight:700; color:var(--honey-soft);">📖 Як створити гейм-пас і скопіювати посилання</summary>
+            <div style="margin-top:8px; color:var(--ink-dim);">
+              <strong style="color:var(--ink);">1. Анкета Content rating</strong><br>
+              Roblox → Create → Creator Hub → Creations → обери свій Experience → Overview → Publish settings → Content rating. Дай відповіді на питання анкети, натисни Resume, потім Preview rating → Submit and publish.<br><br>
+              <strong style="color:var(--ink);">2. Опублікуй гру</strong><br>
+              Publish settings → Manage audience → Release publicly on Roblox → Continue. Має з'явитись напис, що гра доступна гравцям 16+.<br><br>
+              <strong style="color:var(--ink);">3. Створи гейм-пас</strong><br>
+              Experience → зліва Monetization → Passes → Create pass. Завантаж картинку, введи назву → Create pass. Знайди його в списку, відкрий вкладку Sales, увімкни Item for sale, вкажи ціну (її покаже підказка вище) → Save Changes.<br><br>
+              <strong style="color:var(--ink);">4. Посилання на плейс</strong><br>
+              Creator Hub → Creations → свій Experience → Copy link. Вставляй у поле або просто ID гейм-пасу.
+            </div>
+          </details>
+        </div>
       </div>
 
       <div class="history-title">Мій інвентар</div>
@@ -370,51 +440,19 @@
 
     <section id="screen-admin" class="screen">
       <div class="section-title">Адмін-панель</div>
-      <div class="section-sub">Каталоги товарів редагуються окремо для кожного магазину зверху</div>
+      <div class="section-sub">Оберіть розділ нижче</div>
 
       <div class="stats-row cols2" id="presenceStatsRow"></div>
       <div class="stats-row" id="statsRow"></div>
 
-      <div class="admin-block">
-        <div class="admin-block-title">🏪 Магазини</div>
-        <div class="admin-block-sub">Кожен магазин має власні товари на купівлю й продаж</div>
-        <div id="adminShopsList"></div>
-        <div class="admin-add-box">
-          <label>Новий магазин</label>
-          <div class="row1">
-            <input class="name-input" id="newShopName" placeholder="Назва магазину">
-            <button class="item-action" id="addShopBtn">Додати</button>
-          </div>
-        </div>
+      <div class="admin-subtabs" id="adminSubtabs">
+        <button class="shop-chip active" data-sub="requests">📥 Заявки <span class="sub-count" id="subReqCount" style="display:none;"></span></button>
+        <button class="shop-chip" data-sub="catalog">🛍️ Каталог</button>
+        <button class="shop-chip" data-sub="players">👥 Гравці</button>
+        <button class="shop-chip" data-sub="settings">⚙️ Налаштування</button>
       </div>
 
-      <div class="admin-block">
-        <div class="admin-block-title">🏷️ Відмітки товарів</div>
-        <div class="admin-block-sub">Власні префікси (Топ, Хіт тощо) — можна обирати декілька на товар</div>
-        <div id="adminBadgesList"></div>
-        <div class="admin-add-box">
-          <label>Нова відмітка</label>
-          <div class="row1">
-            <input type="text" id="newBadgeLabel" placeholder="наприклад, 💎 Топ">
-            <select id="newBadgeColor" style="width:120px; flex-shrink:0;"></select>
-          </div>
-          <button class="item-action" id="addBadgeBtn" style="width:100%; margin-top:8px;">Додати відмітку</button>
-        </div>
-      </div>
-
-      <div class="admin-block">
-        <div class="admin-block-title">🔗 Реферальна система</div>
-        <div class="admin-block-sub">Скільки Robux нараховувати за кожного запрошеного друга</div>
-        <div class="withdraw-box">
-          <div class="field" style="margin-bottom:10px;">
-            <label for="referralRewardInput">Robux за реферала</label>
-            <input type="text" inputmode="decimal" id="referralRewardInput" placeholder="0">
-          </div>
-          <button class="item-action" id="saveReferralBtn" style="width:100%;">Зберегти</button>
-          <div class="hint" id="referralStatsHint"></div>
-        </div>
-      </div>
-
+      <div class="admin-panel active" data-panel="requests">
       <div class="admin-block">
         <div class="admin-block-title">📥 Заявки на вивід</div>
         <div class="admin-block-sub">Видайте предмет у Roblox і позначте заявку виконаною</div>
@@ -426,13 +464,6 @@
       </div>
 
       <div class="admin-block">
-        <div class="admin-block-title">🎁 Видати Robux гравцю</div>
-        <div class="admin-block-sub">Пошук за ніком у Roblox і нарахування вручну</div>
-        <input type="text" class="search-input" id="grantSearch" placeholder="🔍 Пошук гравця за ніком..." style="margin-bottom:10px;">
-        <div id="grantList"></div>
-      </div>
-
-      <div class="admin-block">
         <div class="admin-block-title">🧾 Заявки на продаж</div>
         <div class="admin-block-sub">Гроші нараховуються гравцю лише після вашого підтвердження</div>
         <div id="sellLogList"></div>
@@ -441,10 +472,24 @@
         </div>
       </div>
 
-      <div class="admin-block">
+      </div>
+
+      <div class="admin-panel" data-panel="catalog">
+        <div class="admin-subtabs" id="adminCatViews">
+          <button class="shop-chip active" data-v="buy">🛍️ Купівля</button>
+          <button class="shop-chip" data-v="sell">🐾 Продаж</button>
+          <button class="shop-chip" data-v="shops">🏪 Магазини</button>
+          <button class="shop-chip" data-v="badges">🏷️ Відмітки</button>
+        </div>
+        <div id="adminCatTools">
+          <input type="text" class="search-input" id="adminCatSearch" placeholder="🔍 Пошук товару за назвою..." style="margin-bottom:8px;">
+          <div class="admin-subtabs" id="adminShopFilter"></div>
+        </div>
+      <div class="admin-block" data-cat="buy">
         <div class="admin-block-title" id="adminBuyTitle">🛍️ Що можна купити</div>
         <div class="admin-block-sub">Товари згруповано по магазинах. Ціна списується, предмет потрапляє в інвентар</div>
         <div id="adminBuyList"></div>
+        <details class="add-details"><summary>➕ Додати товар на купівлю</summary>
         <div class="admin-add-box">
           <label>Новий товар на купівлю</label>
           <div class="icon-picker-row">
@@ -470,13 +515,14 @@
           <div class="row2" style="margin-top:8px;">
             <div class="actions" style="margin-left:0; width:100%;"><button class="item-action" id="addBuyBtn" style="width:100%;">Додати товар</button></div>
           </div>
-        </div>
+        </div></details>
       </div>
 
-      <div class="admin-block">
+      <div class="admin-block" data-cat="sell">
         <div class="admin-block-title" id="adminSellTitle">🐾 Що можна продати</div>
         <div class="admin-block-sub">Товари згруповано по магазинах. Ціна нараховується одразу</div>
         <div id="adminSellList"></div>
+        <details class="add-details"><summary>➕ Додати товар на продаж</summary>
         <div class="admin-add-box">
           <label>Новий товар на продаж</label>
           <div class="icon-picker-row">
@@ -499,7 +545,77 @@
           <div class="row2" style="margin-top:8px;">
             <div class="actions" style="margin-left:0; width:100%;"><button class="item-action" id="addSellBtn" style="width:100%;">Додати товар</button></div>
           </div>
+        </div></details>
+      </div>
+
+      <div class="admin-block" data-cat="shops">
+        <div class="admin-block-title">🏪 Магазини</div>
+        <div class="admin-block-sub">Кожен магазин має власні товари на купівлю й продаж</div>
+        <div id="adminShopsList"></div>
+        <div class="admin-add-box">
+          <label>Новий магазин</label>
+          <div class="row1">
+            <input class="name-input" id="newShopName" placeholder="Назва магазину">
+            <button class="item-action" id="addShopBtn">Додати</button>
+          </div>
         </div>
+      </div>
+
+      <div class="admin-block" data-cat="badges">
+        <div class="admin-block-title">🏷️ Відмітки товарів</div>
+        <div class="admin-block-sub">Власні префікси (Топ, Хіт тощо) — можна обирати декілька на товар</div>
+        <div id="adminBadgesList"></div>
+        <div class="admin-add-box">
+          <label>Нова відмітка</label>
+          <div class="row1">
+            <input type="text" id="newBadgeLabel" placeholder="наприклад, 💎 Топ">
+          </div>
+          <div id="newBadgeColor" style="margin-top:10px;"></div>
+          <button class="item-action" id="addBadgeBtn" style="width:100%; margin-top:8px;">Додати відмітку</button>
+        </div>
+      </div>
+
+      </div>
+
+      <div class="admin-panel" data-panel="players">
+      <div class="admin-block">
+        <div class="admin-block-title">🎁 Видати Robux гравцю</div>
+        <div class="admin-block-sub">Пошук за ніком у Roblox і нарахування вручну</div>
+        <input type="text" class="search-input" id="grantSearch" placeholder="🔍 Пошук гравця за ніком..." style="margin-bottom:10px;">
+        <div id="grantList"></div>
+      </div>
+
+      </div>
+
+      <div class="admin-panel" data-panel="settings">
+      <div class="admin-block">
+        <div class="admin-block-title">⚙️ Курси виводу</div>
+        <div class="admin-block-sub">Скільки ◆ Robux бота списується за 1 зірку та за 1 Robux у Roblox</div>
+        <div class="withdraw-box">
+          <div class="field" style="margin-bottom:10px;">
+            <label for="starRateInput">◆ за 1 зірку (вивід зірок)</label>
+            <input type="text" inputmode="decimal" id="starRateInput" placeholder="3.5">
+          </div>
+          <div class="field" style="margin-bottom:10px;">
+            <label for="robuxRateInput">◆ за 1 Robux (вивід Robux)</label>
+            <input type="text" inputmode="decimal" id="robuxRateInput" placeholder="1">
+          </div>
+          <button class="item-action" id="saveRatesBtn" style="width:100%;">Зберегти курси</button>
+        </div>
+      </div>
+
+      <div class="admin-block">
+        <div class="admin-block-title">🔗 Реферальна система</div>
+        <div class="admin-block-sub">Скільки Robux нараховувати за кожного запрошеного друга</div>
+        <div class="withdraw-box">
+          <div class="field" style="margin-bottom:10px;">
+            <label for="referralRewardInput">Robux за реферала</label>
+            <input type="text" inputmode="decimal" id="referralRewardInput" placeholder="0">
+          </div>
+          <button class="item-action" id="saveReferralBtn" style="width:100%;">Зберегти</button>
+          <div class="hint" id="referralStatsHint"></div>
+        </div>
+      </div>
       </div>
     </section>
 
@@ -569,6 +685,9 @@
   var pendingRequests = [];    // admin view
   var allPresence = [];        // admin view: who has opened the app and when they were last seen
   var referralReward = 0;
+  var adminSub = "requests", adminCatView = "buy", adminShopFilter = null, adminCatQuery = "";
+  var starRate = 3.5;          // ◆ bot Robux per 1 star (admin-editable)
+  var robuxRate = 1;           // ◆ bot Robux per 1 real Robux (admin-editable)
   var referralCount = 0;       // admin view: how many referrals have been credited
   var startParam = "";         // Telegram start_param, captured at boot if opened via a referral link
   var allWithdrawHistory = []; // admin: full withdraw history for CSV export
@@ -692,9 +811,7 @@
       function refreshRow(){
         var q = qtyState[item.id] || 1;
         qtyValEl.textContent = q;
-        priceEl.textContent = fmt(item.price) + " × " + q;
-        priceEl.style.display = q > 1 ? "" : "none";
-        actionBtn.textContent = outOfStock ? "Немає" : actionLabel + " ◆ " + fmt(item.price * q);
+        priceEl.textContent = "◆ " + fmt(item.price * q) + (q > 1 ? "  (" + fmt(item.price) + " × " + q + ")" : "");
         minusBtn.disabled = q <= 1;
         plusBtn.disabled = outOfStock || q >= maxQty;
         var rowDisabled = outOfStock || (disableCheck ? disableCheck(item, q) : false);
@@ -850,14 +967,31 @@
     { name: "Синій", hex: "#5E8FBF" },
     { name: "Сірий", hex: "#8C7D63" }
   ];
-  function fillColorSelect(selectEl, selectedHex){
-    selectEl.innerHTML = "";
+  function buildColorPicker(el, hex){
+    if (!/^#[0-9a-f]{6}$/i.test(hex || "")) hex = PRESET_COLORS[0].hex;
+    el._color = hex; el.innerHTML = ""; el.classList.add("color-picker");
+    function same(x, y){ return String(x).toLowerCase() === String(y).toLowerCase(); }
+    function sync(){
+      el.querySelectorAll(".cp-sw").forEach(function(b){ b.classList.toggle("active", same(b.getAttribute("data-hex"), el._color)); });
+      custom.classList.toggle("active", !PRESET_COLORS.some(function(c){ return same(c.hex, el._color); }));
+      el.dispatchEvent(new Event("colorchange"));
+    }
     PRESET_COLORS.forEach(function(c){
-      var opt = document.createElement("option");
-      opt.value = c.hex; opt.textContent = c.name;
-      if (c.hex === (selectedHex || PRESET_COLORS[0].hex)) opt.selected = true;
-      selectEl.appendChild(opt);
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "cp-sw"; b.title = c.name; b.setAttribute("data-hex", c.hex); b.style.background = c.hex;
+      b.addEventListener("click", function(){ el._color = c.hex; custom.value = c.hex; sync(); });
+      el.appendChild(b);
     });
+    var custom = document.createElement("input");
+    custom.type = "color"; custom.className = "cp-custom"; custom.value = hex; custom.title = "Свій колір";
+    custom.addEventListener("input", function(){ el._color = custom.value; sync(); });
+    el.appendChild(custom);
+    sync();
+  }
+  function textOn(hex){
+    var m = /^#?([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(hex || "");
+    if (!m) return "#fff";
+    return (0.299 * parseInt(m[1], 16) + 0.587 * parseInt(m[2], 16) + 0.114 * parseInt(m[3], 16)) > 165 ? "#1a1a1a" : "#fff";
   }
   function telegramLineHtml(tgUser, tgUid){
     var uname = tgUser ? "@" + tgUser : "без юзернейму";
@@ -866,7 +1000,7 @@
   function badgeChipHtml(id){
     var b = badgeDefs.find(function(o){ return o.id === id; });
     if (!b) return "";
-    return '<span class="item-badge" style="background:' + b.color + '">' + b.label + '</span>';
+    return '<span class="item-badge" style="--bc:' + b.color + ';color:' + textOn(b.color) + '">' + b.label + '</span>';
   }
   // Renders a tappable multi-select chip picker into containerEl; selection is tracked
   // on containerEl._selected (array of badge ids) and read back when saving.
@@ -880,7 +1014,7 @@
       var active = containerEl._selected.indexOf(b.id) !== -1;
       chip.className = "badge-chip-toggle" + (active ? " active" : "");
       chip.textContent = b.label;
-      if (active) chip.style.background = b.color;
+      if (active){ chip.style.background = b.color; chip.style.color = textOn(b.color); }
       chip.addEventListener("click", function(){
         var idx = containerEl._selected.indexOf(b.id);
         if (idx === -1) containerEl._selected.push(b.id); else containerEl._selected.splice(idx, 1);
@@ -890,13 +1024,16 @@
     });
   }
 
+  var openAdminItems = {};
   function renderAdminCatalog(containerId, allItems, collectionName){
     var list = document.getElementById(containerId);
     list.innerHTML = "";
     if (shops.length === 0){ list.innerHTML = '<div class="empty"><span class="glyph">🏪</span>Спочатку створіть магазин вище.</div>'; return; }
     if (allItems.length === 0){ list.innerHTML = '<div class="empty"><span class="glyph">⚙️</span>Товарів ще немає. Додайте перший нижче.</div>'; return; }
+    var q = adminCatQuery.trim().toLowerCase();
     shops.forEach(function(shop){
-      var items = allItems.filter(function(i){ return i.shopId === shop.id; });
+      if (adminShopFilter && shop.id !== adminShopFilter) return;
+      var items = allItems.filter(function(i){ return i.shopId === shop.id && (!q || String(i.name || "").toLowerCase().indexOf(q) !== -1); });
       if (items.length === 0) return;
       var group = document.createElement("div");
       group.className = "shop-group";
@@ -937,15 +1074,12 @@
         row.querySelector(".row-icon-file").addEventListener("change", function(e){
           var file = e.target.files && e.target.files[0];
           if (!file) return;
-          if (file.size > 180000){ showToast("Зображення завелике (макс ~180КБ)"); return; }
-          var reader = new FileReader();
-          reader.onload = function(ev){
-            rowIconData = ev.target.result;
+          compressImage(file, function(data){
+            rowIconData = data;
             preview.innerHTML = '<img src="' + rowIconData + '" alt="">';
             iconInput.value = ""; iconInput.disabled = true;
             row.querySelector(".icon-clear-btn").style.display = "inline-block";
-          };
-          reader.readAsDataURL(file);
+          });
         });
         row.querySelector(".icon-clear-btn").addEventListener("click", function(){
           rowIconData = ""; preview.textContent = "🎁"; iconInput.disabled = false; iconInput.value = "";
@@ -965,10 +1099,27 @@
           saveItem(collectionName, item.id, payload);
         });
         btns[1].addEventListener("click", function(){ deleteItem(collectionName, item.id); });
+        var key = collectionName + ":" + item.id;
+        var head = document.createElement("button");
+        head.type = "button"; head.className = "admin-item-head";
+        head.innerHTML = '<span class="ai-icon"></span><span class="ai-name"></span><span class="ai-price"></span><span class="ai-chev">›</span>';
+        head.querySelector(".ai-icon").innerHTML = iconHtml(item.icon);
+        head.querySelector(".ai-name").textContent = item.name;
+        head.querySelector(".ai-price").textContent = "◆ " + fmt(item.price);
+        var bodyEl = document.createElement("div");
+        bodyEl.className = "admin-item-body";
+        while (row.firstChild) bodyEl.appendChild(row.firstChild);
+        row.appendChild(head); row.appendChild(bodyEl);
+        if (openAdminItems[key]) row.classList.add("open");
+        head.addEventListener("click", function(){
+          var open = row.classList.toggle("open");
+          if (open) openAdminItems[key] = true; else delete openAdminItems[key];
+        });
         group.appendChild(row);
       });
       list.appendChild(group);
     });
+    if (!list.children.length) list.innerHTML = '<div class="empty"><span class="glyph">🔍</span>Нічого не знайдено.</div>';
   }
 
   var requestsSearchQuery = "";
@@ -989,8 +1140,10 @@
       row.querySelector(".req-icon").innerHTML = iconHtml(req.icon);
       row.querySelector(".top-line strong").textContent = req.name;
       row.querySelector(".top-line span:last-child").textContent = "◆ " + fmt(req.price) + " Robux";
-      if (req.type === "robux"){
-        row.querySelector(".nick").innerHTML = "Roblox нік: <strong>" + (req.robloxNick || "—") + "</strong><br>Створіть гейм-пас на суму: <strong>◆ " + fmt(req.gamepassPrice) + " Robux</strong> (після комісії Roblox 30% гравець отримає " + fmt(req.price) + ")";
+      if (req.type === "stars"){
+        row.querySelector(".nick").innerHTML = "Надішліть <strong>⭐ " + fmt(req.stars) + "</strong> на: <strong>@" + esc(req.recipient || "—") + "</strong>";
+      } else if (req.type === "robux"){
+        row.querySelector(".nick").innerHTML = "Roblox нік: <strong>" + esc(req.robloxNick || "—") + "</strong><br>Гейм-пас / плейс: <strong>" + esc(req.gpRef || "—") + "</strong><br>Купіть гейм-пас гравця за: <strong>◆ " + fmt(req.gamepassPrice) + " Robux</strong> (після комісії Roblox 30% гравець отримає " + fmt(req.robuxAmount || req.price) + ")";
       } else {
         row.querySelector(".nick").textContent = "Roblox нік: " + (req.robloxNick || "—");
       }
@@ -1158,22 +1311,58 @@
   });
   document.getElementById("exportRequestsBtn").addEventListener("click", function(){
     var rows = [["Тип", "Товар", "Ціна", "Гейм-пас (якщо Robux)", "Roblox нік", "Статус"]];
-    allWithdrawHistory.forEach(function(r){ rows.push([r.type === "robux" ? "Вивід Robux" : "Предмет", r.name, r.price, r.gamepassPrice || "", r.robloxNick || "", r.status]); });
+    allWithdrawHistory.forEach(function(r){ rows.push([r.type === "robux" ? "Вивід Robux" : (r.type === "stars" ? "Вивід зірок" : "Предмет"), r.name, r.price, r.gamepassPrice || "", r.robloxNick || "", r.status]); });
     downloadCsv("bears_withdraw_requests.csv", rows);
   });
   document.getElementById("requestsSearch").addEventListener("input", function(){ requestsSearchQuery = this.value; renderWithdrawRequests(); });
   document.getElementById("grantSearch").addEventListener("input", function(){ grantSearchQuery = this.value; renderGrantList(); });
+
+  function renderAdminShopFilter(){
+    var box = document.getElementById("adminShopFilter");
+    box.innerHTML = "";
+    if (shops.length < 2) { adminShopFilter = null; return; }
+    [{ id: null, name: "Усі" }].concat(shops).forEach(function(sh){
+      var b = document.createElement("button");
+      b.className = "shop-chip" + (sh.id === adminShopFilter ? " active" : "");
+      b.textContent = sh.name;
+      b.addEventListener("click", function(){ adminShopFilter = sh.id; renderAdmin(); });
+      box.appendChild(b);
+    });
+  }
+  function applyAdminView(){
+    document.querySelectorAll("#adminSubtabs .shop-chip").forEach(function(b){ b.classList.toggle("active", b.getAttribute("data-sub") === adminSub); });
+    document.querySelectorAll(".admin-panel").forEach(function(p){ p.classList.toggle("active", p.getAttribute("data-panel") === adminSub); });
+    document.querySelectorAll("#adminCatViews .shop-chip").forEach(function(b){ b.classList.toggle("active", b.getAttribute("data-v") === adminCatView); });
+    document.querySelectorAll('.admin-block[data-cat]').forEach(function(b){ b.style.display = b.getAttribute("data-cat") === adminCatView ? "" : "none"; });
+    var isItems = adminCatView === "buy" || adminCatView === "sell";
+    document.getElementById("adminCatTools").style.display = isItems ? "" : "none";
+    var c = document.getElementById("subReqCount"), n = pendingRequests.length;
+    c.style.display = n ? "" : "none"; c.textContent = n;
+  }
+  document.querySelectorAll("#adminSubtabs .shop-chip").forEach(function(b){
+    b.addEventListener("click", function(){ adminSub = b.getAttribute("data-sub"); applyAdminView(); window.scrollTo(0, 0); });
+  });
+  document.querySelectorAll("#adminCatViews .shop-chip").forEach(function(b){
+    b.addEventListener("click", function(){ adminCatView = b.getAttribute("data-v"); applyAdminView(); });
+  });
+  document.getElementById("adminCatSearch").addEventListener("input", function(){
+    adminCatQuery = this.value;
+    renderAdminCatalog("adminBuyList", allBuyItems, "shop_buy");
+    renderAdminCatalog("adminSellList", allSellItems, "shop_sell");
+  });
 
   function renderAdmin(){
     document.getElementById("adminBuyTitle").textContent = "🛍️ Купівля — усі магазини";
     document.getElementById("adminSellTitle").textContent = "🐾 Продаж — усі магазини";
     renderPresenceStats();
     renderStats();
+    renderAdminShopFilter();
+    applyAdminView();
     renderAdminShops();
     renderAdminCatalog("adminBuyList", allBuyItems, "shop_buy");
     renderAdminCatalog("adminSellList", allSellItems, "shop_sell");
-    fillShopSelect(document.getElementById("newBuyShop"), document.getElementById("newBuyShop").value || currentShopId);
-    fillShopSelect(document.getElementById("newSellShop"), document.getElementById("newSellShop").value || currentShopId);
+    fillShopSelect(document.getElementById("newBuyShop"), adminShopFilter || document.getElementById("newBuyShop").value || currentShopId);
+    fillShopSelect(document.getElementById("newSellShop"), adminShopFilter || document.getElementById("newSellShop").value || currentShopId);
     renderBadgeChipPicker(document.getElementById("newBuyBadgePicker"), document.getElementById("newBuyBadgePicker")._selected);
     renderBadgeChipPicker(document.getElementById("newSellBadgePicker"), document.getElementById("newSellBadgePicker")._selected);
     renderAdminBadges();
@@ -1336,49 +1525,91 @@
     while (Math.floor(price * (1 - GAMEPASS_CUT)) < amount) price++;
     return price;
   }
-  document.getElementById("robuxWithdrawAmount").addEventListener("input", function(){
-    var amt = parseNum(this.value);
-    var hint = document.getElementById("gamepassHint");
-    if (!amt){ hint.textContent = "Мінімум для виводу — 30 Robux."; hint.classList.remove("low"); return; }
-    if (amt < 30){ hint.textContent = "Мінімум для виводу — 30 Robux."; hint.classList.add("low"); return; }
-    hint.classList.remove("low");
-    hint.textContent = "Адмін створить гейм-пас на суму ◆ " + fmt(gamepassPriceFor(amt)) + " Robux — після комісії Roblox (30%) ви отримаєте ◆ " + fmt(amt) + " Robux.";
-  });
-  document.getElementById("robuxWithdrawBtn").addEventListener("click", function(){
-    var nick = document.getElementById("robloxNick").value.trim();
-    if (!nick){ showToast("Вкажіть свій нік у Roblox"); document.getElementById("robloxNick").focus(); return; }
-    var amt = parseNum(document.getElementById("robuxWithdrawAmount").value);
-    if (amt < 30){ showToast("Мінімальна сума виводу — 30 Robux"); return; }
-    if (amt > wallet.balance){ showToast("Недостатньо коштів на балансі"); return; }
-    var gpPrice = gamepassPriceFor(amt);
-    showConfirm('Вивести ◆ ' + fmt(amt) + ' Robux на нік ' + nick + '? Адмін створить гейм-пас за ◆ ' + fmt(gpPrice) + ' Robux.', function(){
-      submitRobuxWithdraw(amt, gpPrice, nick);
-    });
-  });
-  function submitRobuxWithdraw(amount, gamepassPrice, nick){
-    wallet.robloxNick = nick;
-    if (localMode){ showToast("Вивід Robux доступний лише при підключенні до Firebase"); return; }
-    wallet.balance = r3(wallet.balance - amount);
+  function esc(t){ return String(t == null ? "" : t).replace(/[&<>"']/g, function(c){ return { "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]; }); }
+
+  function setWithdrawMode(mode){
+    var stars = mode === "stars";
+    document.getElementById("wpStars").style.display = stars ? "" : "none";
+    document.getElementById("wpRobux").style.display = stars ? "none" : "";
+    document.getElementById("wmStars").classList.toggle("active", stars);
+    document.getElementById("wmRobux").classList.toggle("active", !stars);
+  }
+  document.getElementById("wmStars").addEventListener("click", function(){ setWithdrawMode("stars"); });
+  document.getElementById("wmRobux").addEventListener("click", function(){ setWithdrawMode("robux"); });
+
+  function robuxCost(amt){ return r3(amt * robuxRate); }
+  function starsCost(n){ return r3(n * starRate); }
+
+  function refreshWithdrawHints(){
+    var sh = document.getElementById("starsHint"), n = parseNum(document.getElementById("starsAmount").value);
+    sh.classList.remove("low");
+    if (!n){ sh.textContent = "Мінімум — 50 зірок. Курс: 1 ⭐ = ◆ " + fmt(starRate) + "."; }
+    else if (n < 50){ sh.textContent = "Мінімум — 50 зірок."; sh.classList.add("low"); }
+    else { sh.textContent = "Спишеться ◆ " + fmt(starsCost(n)) + " Robux (курс: 1 ⭐ = ◆ " + fmt(starRate) + ")."; }
+
+    var gh = document.getElementById("gamepassHint"), amt = parseNum(document.getElementById("robuxWithdrawAmount").value);
+    gh.classList.remove("low");
+    if (!amt){ gh.textContent = "Мінімум для виводу — 30 Robux. Курс: ◆ " + fmt(robuxRate) + " = 1 Robux. Нік у Roblox візьметься з поля вище."; }
+    else if (amt < 30){ gh.textContent = "Мінімум для виводу — 30 Robux."; gh.classList.add("low"); }
+    else { gh.textContent = "Спишеться ◆ " + fmt(robuxCost(amt)) + ". Створіть у Roblox гейм-пас за ◆ " + fmt(gamepassPriceFor(amt)) + " Robux — після комісії Roblox (30%) ви отримаєте ◆ " + fmt(amt) + " Robux. Адмін його купить."; }
+  }
+  document.getElementById("starsAmount").addEventListener("input", refreshWithdrawHints);
+  document.getElementById("robuxWithdrawAmount").addEventListener("input", refreshWithdrawHints);
+  refreshWithdrawHints();
+
+  function submitWithdraw(doc, cost, okMsg, logMsg, onDone){
+    if (localMode){ showToast("Вивід доступний лише при підключенні до Firebase"); return; }
+    wallet.balance = r3(wallet.balance - cost);
     persistWallet();
-    db.collection("inventory").add({
-      uid: uid, type: "robux", name: "Вивід Robux", icon: "💰", price: amount, gamepassPrice: gamepassPrice,
-      status: "requested", robloxNick: nick, tgUsername: tgUsername, createdAt: Date.now(), requestedAt: Date.now()
-    }).then(function(){
-      document.getElementById("robuxWithdrawAmount").value = "";
-      document.getElementById("gamepassHint").textContent = "Мінімум для виводу — 30 Robux.";
-      showToast("Заявку на вивід Robux подано");
-      logBalanceChange(uid, -amount, "Заявка на вивід Robux");
+    doc.uid = uid; doc.price = cost; doc.status = "requested"; doc.tgUsername = tgUsername;
+    doc.createdAt = Date.now(); doc.requestedAt = Date.now();
+    db.collection("inventory").add(doc).then(function(){
+      onDone(); showToast(okMsg); logBalanceChange(uid, -cost, logMsg);
     }).catch(function(){
-      wallet.balance = r3(wallet.balance + amount); persistWallet();
+      wallet.balance = r3(wallet.balance + cost); persistWallet();
       showToast("Не вдалося подати заявку");
     });
   }
+
+  document.getElementById("starsWithdrawBtn").addEventListener("click", function(){
+    var user = document.getElementById("starsRecipient").value.trim().replace(/^@/, "").replace(/^https?:\/\/t\.me\//i, "");
+    if (!/^[A-Za-z][A-Za-z0-9_]{4,31}$/.test(user)){ showToast("Вкажіть коректний юзернейм Telegram (від 5 символів)"); document.getElementById("starsRecipient").focus(); return; }
+    var n = Math.floor(parseNum(document.getElementById("starsAmount").value));
+    if (!(n >= 50)){ showToast("Мінімум для виводу — 50 зірок"); return; }
+    var cost = starsCost(n);
+    if (cost > wallet.balance){ showToast("Недостатньо коштів на балансі"); return; }
+    showConfirm('Вивести ⭐ ' + n + ' на @' + user + '? Спишеться ◆ ' + fmt(cost) + ' Robux.', function(){
+      submitWithdraw({ type: "stars", name: "Вивід зірок", icon: "⭐", stars: n, recipient: user },
+        cost, "Заявку на вивід зірок подано", "Заявка на вивід зірок", function(){
+          document.getElementById("starsAmount").value = ""; refreshWithdrawHints();
+        });
+    });
+  });
+
+  document.getElementById("robuxWithdrawBtn").addEventListener("click", function(){
+    var nick = document.getElementById("robloxNick").value.trim();
+    if (!nick){ showToast("Вкажіть свій нік у Roblox"); document.getElementById("robloxNick").focus(); return; }
+    var ref = document.getElementById("gamepassRef").value.trim();
+    if (!(/^\d{5,}$/.test(ref) || /roblox\.com/i.test(ref))){ showToast("Вкажіть ID гейм-пасу або посилання на плейс"); document.getElementById("gamepassRef").focus(); return; }
+    var amt = parseNum(document.getElementById("robuxWithdrawAmount").value);
+    if (amt < 30){ showToast("Мінімальна сума виводу — 30 Robux"); return; }
+    var cost = robuxCost(amt);
+    if (cost > wallet.balance){ showToast("Недостатньо коштів на балансі"); return; }
+    var gpPrice = gamepassPriceFor(amt);
+    showConfirm('Вивести ◆ ' + fmt(amt) + ' Robux на нік ' + nick + '? Спишеться ◆ ' + fmt(cost) + '. Гейм-пас має коштувати ◆ ' + fmt(gpPrice) + ' Robux — адмін його купить.', function(){
+      wallet.robloxNick = nick;
+      submitWithdraw({ type: "robux", name: "Вивід Robux", icon: "💰", robuxAmount: amt, gamepassPrice: gpPrice, robloxNick: nick, gpRef: ref },
+        cost, "Заявку на вивід Robux подано", "Заявка на вивід Robux", function(){
+          document.getElementById("robuxWithdrawAmount").value = ""; document.getElementById("gamepassRef").value = ""; refreshWithdrawHints();
+        });
+    });
+  });
 
   function resolveRequest(id, status){
     if (localMode || !db) return;
     if (status === "rejected"){
       var req = pendingRequests.find(function(r){ return r.id === id; });
-      if (req && req.type === "robux"){
+      if (req && (req.type === "robux" || req.type === "stars")){
         db.collection("wallets").doc(req.uid).get().then(function(snap){
           var data = snap.exists ? (snap.data() || {}) : { balance: 0, robloxNick: "" };
           var refunded = r3((data.balance || 0) + req.price);
@@ -1425,15 +1656,17 @@
     badgeDefs.forEach(function(b){
       var row = document.createElement("div");
       row.className = "badge-admin-row";
-      row.innerHTML = '<span class="badge-swatch"></span><input type="text" value=""><select></select>' +
+      row.innerHTML = '<span class="badge-swatch"></span><input type="text" value=""><div class="color-picker" style="order:9; flex-basis:100%;"></div>' +
         '<button class="item-action" style="flex-shrink:0;">💾</button><button class="item-action danger" style="flex-shrink:0;">✕</button>';
       row.querySelector(".badge-swatch").style.background = b.color;
       row.querySelector('input[type="text"]').value = b.label;
-      fillColorSelect(row.querySelector("select"), b.color);
+      var cp = row.querySelector(".color-picker");
+      buildColorPicker(cp, b.color);
+      cp.addEventListener("colorchange", function(){ row.querySelector(".badge-swatch").style.background = cp._color; });
       var btns = row.querySelectorAll(".item-action");
       btns[0].addEventListener("click", function(){
         var label = row.querySelector('input[type="text"]').value.trim();
-        var color = row.querySelector("select").value;
+        var color = row.querySelector(".color-picker")._color;
         if (!label){ showToast("Вкажіть назву відмітки"); return; }
         saveBadge(b.id, label, color);
       });
@@ -1454,14 +1687,23 @@
   document.getElementById("addBadgeBtn").addEventListener("click", function(){
     if (localMode || !db){ showToast("Немає зʼєднання з базою даних"); return; }
     var label = document.getElementById("newBadgeLabel").value.trim();
-    var color = document.getElementById("newBadgeColor").value;
+    var color = document.getElementById("newBadgeColor")._color;
     if (!label){ showToast("Вкажіть назву відмітки"); return; }
     db.collection("badges").add({ label: label, color: color }).then(function(){
       document.getElementById("newBadgeLabel").value = "";
       showToast("Відмітку додано: " + label);
     }).catch(function(){ showToast("Не вдалося додати відмітку"); });
   });
-  fillColorSelect(document.getElementById("newBadgeColor"), "");
+  buildColorPicker(document.getElementById("newBadgeColor"), "");
+
+  document.getElementById("saveRatesBtn").addEventListener("click", function(){
+    if (localMode || !db){ showToast("Немає зʼєднання з базою даних"); return; }
+    var sr = parseNum(document.getElementById("starRateInput").value), rr = parseNum(document.getElementById("robuxRateInput").value);
+    if (!(sr > 0) || !(rr > 0)){ showToast("Курс має бути більшим за 0"); return; }
+    db.collection("settings").doc("withdraw").set({ starRate: sr, robuxRate: rr }).then(function(){
+      showToast("Курси збережено");
+    }).catch(function(){ showToast("Не вдалося зберегти"); });
+  });
 
   document.getElementById("saveReferralBtn").addEventListener("click", function(){
     if (localMode || !db){ showToast("Немає зʼєднання з базою даних"); return; }
@@ -1515,6 +1757,27 @@
     if (preview) preview.innerHTML = "🎁";
     if (clearBtn) clearBtn.style.display = "none";
   }
+  // Shrinks any image (any file size) to a small WebP/PNG data URL that fits in Firestore
+  function compressImage(file, cb){
+    var url = URL.createObjectURL(file), img = new Image();
+    img.onload = function(){
+      var side = 320, q = 0.85, out = "";
+      for (var t = 0; t < 8; t++){
+        var sc = Math.min(1, side / Math.max(img.width, img.height));
+        var c = document.createElement("canvas");
+        c.width = Math.max(1, Math.round(img.width * sc)); c.height = Math.max(1, Math.round(img.height * sc));
+        c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+        out = c.toDataURL("image/webp", q);
+        if (out.indexOf("data:image/webp") !== 0) out = c.toDataURL("image/png");
+        if (out.length < 140000) break;
+        side = Math.round(side * 0.75); q = Math.max(0.5, q - 0.1);
+      }
+      URL.revokeObjectURL(url);
+      cb(out);
+    };
+    img.onerror = function(){ URL.revokeObjectURL(url); showToast("Не вдалося прочитати це зображення"); };
+    img.src = url;
+  }
   function wireIconPicker(fileId, dataId, previewId, clearId){
     var fileInput = document.getElementById(fileId);
     var clearBtn = document.getElementById(clearId);
@@ -1522,14 +1785,11 @@
     fileInput.addEventListener("change", function(e){
       var file = e.target.files && e.target.files[0];
       if (!file) return;
-      if (file.size > 180000){ showToast("Зображення завелике (макс ~180КБ)"); fileInput.value = ""; return; }
-      var reader = new FileReader();
-      reader.onload = function(ev){
-        document.getElementById(dataId).value = ev.target.result;
-        document.getElementById(previewId).innerHTML = '<img src="' + ev.target.result + '" alt="">';
+      compressImage(file, function(data){
+        document.getElementById(dataId).value = data;
+        document.getElementById(previewId).innerHTML = '<img src="' + data + '" alt="">';
         if (clearBtn) clearBtn.style.display = "inline-block";
-      };
-      reader.readAsDataURL(file);
+      });
     });
     if (clearBtn){
       clearBtn.addEventListener("click", function(){
@@ -1763,6 +2023,16 @@
     db.collection("badges").onSnapshot(function(snap){
       badgeDefs = snap.docs.map(function(d){ var v = d.data() || {}; return { id: d.id, label: v.label || "", color: v.color || "#8C7D63" }; });
       renderAll();
+    }, function(){});
+
+    db.collection("settings").doc("withdraw").onSnapshot(function(snap){
+      var v = snap.exists ? (snap.data() || {}) : {};
+      starRate = v.starRate > 0 ? v.starRate : 3.5;
+      robuxRate = v.robuxRate > 0 ? v.robuxRate : 1;
+      var a = document.getElementById("starRateInput"), b = document.getElementById("robuxRateInput");
+      if (a && document.activeElement !== a) a.value = starRate;
+      if (b && document.activeElement !== b) b.value = robuxRate;
+      refreshWithdrawHints();
     }, function(){});
 
     db.collection("settings").doc("referral").onSnapshot(function(snap){
