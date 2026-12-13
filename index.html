@@ -319,12 +319,22 @@
   .lang-btn { padding:13px; border:none; border-radius:14px; background:var(--surface2); color:var(--ink); font:inherit; font-size:1rem; cursor:pointer; }
   .lang-btn.active { background:var(--honey-soft); color:#fff; }
   .lang-admin-row { display:flex; align-items:center; gap:8px; padding:8px 0; border-bottom:1px solid var(--line); }
-  .la-name { flex:1; font-weight:600; } .la-code { color:var(--ink-dim); font-size:.8rem; }
+  .lang-admin-row input { background:var(--surface2); border:1px solid var(--line); border-radius:10px; padding:8px; color:var(--ink); font:inherit; }
+  .la-code { color:var(--ink-dim); font-size:.8rem; }
   .tr-row { margin:10px 0; } .tr-src { font-size:.78rem; color:var(--ink-dim); margin-bottom:4px; line-height:1.35; }
   .tr-row textarea { width:100%; resize:none; background:var(--surface2); border:1px solid var(--line); border-radius:10px; padding:9px 10px; color:var(--ink); font:inherit; font-size:.9rem; overflow:hidden; }
+  #splash { position:fixed; inset:0; z-index:9990; display:flex; align-items:center; justify-content:center; background:var(--bg); transition:opacity .35s ease; }
+  #splash.hide { opacity:0; pointer-events:none; }
+  .splash-in { display:flex; flex-direction:column; align-items:center; gap:18px; }
+  #splashLogo { width:96px; height:96px; border-radius:24px; background:#fff; object-fit:cover; animation:splashPulse 1.6s ease-in-out infinite; }
+  .splash-ring { width:34px; height:34px; border-radius:50%; border:3px solid var(--line); border-top-color:var(--honey-soft); animation:splashSpin .8s linear infinite; }
+  .splash-text { color:var(--ink-dim); font-size:.9rem; }
+  @keyframes splashSpin { to { transform:rotate(360deg); } }
+  @keyframes splashPulse { 50% { transform:scale(1.06); } }
 </style>
 </head>
 <body>
+<div id="splash"><div class="splash-in"><img id="splashLogo" alt=""><div class="splash-ring"></div><div class="splash-text">Завантаження…</div></div></div>
 <canvas id="snowCanvas"></canvas>
 <div class="app">
   <header class="top">
@@ -2036,6 +2046,7 @@
   // ---------- boot ----------
   function enterLocalMode(reason){
     localMode = true;
+    hideSplash();
     shops = []; currentShopId = null;
     allBuyItems = []; allSellItems = [];
     localState = loadLocal();
@@ -2147,6 +2158,7 @@
     }, function(){});
 
     db.collection("shops").onSnapshot(function(snap){
+      loadStep("shops");
       shops = snap.docs.map(function(d, i){ var v = d.data() || {}; return { id: d.id, name: v.name || "Магазин", order: typeof v.order === "number" ? v.order : 1e15 + i }; })
         .sort(function(a, b){ return a.order - b.order; });
       if (!currentShopId || !shops.some(function(s){ return s.id === currentShopId; })){
@@ -2156,16 +2168,19 @@
     }, function(){});
 
     db.collection("shop_buy").onSnapshot(function(snap){
+      loadStep("buy");
       allBuyItems = snap.docs.map(function(d){ var v = d.data() || {}; return { id:d.id, name:v.name||"Без назви", icon:v.icon||"🎁", price:v.price||0, shopId:v.shopId, createdAt:v.createdAt||0, bg:v.bg||"", bgImage:v.bgImage||"", stock: typeof v.stock === "number" ? v.stock : null, badges: Array.isArray(v.badges) ? v.badges : (v.badge ? [v.badge] : []) }; });
       renderAll();
     }, function(){});
 
     db.collection("shop_sell").onSnapshot(function(snap){
+      loadStep("sell");
       allSellItems = snap.docs.map(function(d){ var v = d.data() || {}; return { id:d.id, name:v.name||"Без назви", icon:v.icon||"🎁", price:v.price||0, shopId:v.shopId, createdAt:v.createdAt||0, bg:v.bg||"", bgImage:v.bgImage||"", badges: Array.isArray(v.badges) ? v.badges : (v.badge ? [v.badge] : []) }; });
       renderAll();
     }, function(){});
 
     db.collection("wallets").doc(uid).onSnapshot(function(snap){
+      loadStep("wallet");
       var data = snap.exists ? (snap.data() || {}) : {};
       wallet.balance = typeof data.balance === "number" ? data.balance : 0;
       wallet.robloxNick = data.robloxNick || "";
@@ -2206,11 +2221,12 @@
   boot();
 
   // ===== i18n (додати мову = додати поле в I18N_DICT і рядок у I18N_LANGS) =====
-  var I18N_DICT = {"Ваш баланс": {"en": "Your balance", "ru": "Ваш баланс"}, "Історія балансу ▾": {"en": "Balance history ▾", "ru": "История баланса ▾"}, "Ринок для своїх": {"en": "A market for friends", "ru": "Рынок для своих"}, "Магазин": {"en": "Shop", "ru": "Магазин"}, "Продаж": {"en": "Sell", "ru": "Продажа"}, "Вивід": {"en": "Withdraw", "ru": "Вывод"}, "Адмін": {"en": "Admin", "ru": "Админ"}, "Купівля списує Robux і додає предмет у ваш інвентар": {"en": "Buying spends Robux and adds the item to your inventory", "ru": "Покупка списывает Robux и добавляет предмет в ваш инвентарь"}, "🔍 Пошук товару...": {"en": "🔍 Search items...", "ru": "🔍 Поиск товара..."}, "За замовчуванням": {"en": "Default", "ru": "По умолчанию"}, "За назвою (А-Я)": {"en": "By name (A-Z)", "ru": "По названию (А-Я)"}, "Ціна: спочатку дешеві": {"en": "Price: low to high", "ru": "Цена: сначала дешёвые"}, "Ціна: спочатку дорогі": {"en": "Price: high to low", "ru": "Цена: сначала дорогие"}, "Продаж своїх предметів": {"en": "Sell your items", "ru": "Продажа своих предметов"}, "Заявка йде адміну на підтвердження, після цього Robux нарахуються на баланс": {"en": "Your request goes to the admin for approval, then Robux are added to your balance", "ru": "Заявка уходит админу на подтверждение, после чего Robux зачисляются на баланс"}, "Мій інвентар": {"en": "My inventory", "ru": "Мой инвентарь"}, "Моя історія продажів": {"en": "My sales history", "ru": "Моя история продаж"}, "Мої заявки на вивід": {"en": "My withdrawal requests", "ru": "Мои заявки на вывод"}, "Нік у Roblox": {"en": "Roblox username", "ru": "Ник в Roblox"}, "наприклад, CoolBear123": {"en": "e.g. CoolBear123", "ru": "например, CoolBear123"}, "Зберегти і продовжити": {"en": "Save and continue", "ru": "Сохранить и продолжить"}, "Він потрібен, щоб адмін знав, кому купувати/продавати та видавати Robux. Без ніку купівля й продаж недоступні.": {"en": "The admin needs it to know who to buy from / sell to and send Robux. Without a username, buying and selling are unavailable.", "ru": "Он нужен, чтобы админ знал, кому покупать/продавать и выдавать Robux. Без ника покупка и продажа недоступны."}, "Вкажіть свій нік перед подачею заявки — він збережеться для наступних разів.": {"en": "Enter your username before submitting — it will be saved for next time.", "ru": "Укажите свой ник перед подачей заявки — он сохранится на будущее."}, "🔗 Запросіть друга": {"en": "🔗 Invite a friend", "ru": "🔗 Пригласите друга"}, "За кожного друга, який зайде за вашим посиланням і вкаже свій нік, ви отримаєте бонус.": {"en": "You get a bonus for every friend who joins via your link and sets a username.", "ru": "За каждого друга, который зайдёт по вашей ссылке и укажет свой ник, вы получите бонус."}, "Скопіювати посилання": {"en": "Copy link", "ru": "Скопировать ссылку"}, "💸 Вивід коштів": {"en": "💸 Withdraw", "ru": "💸 Вывод средств"}, "⭐ Зірки": {"en": "⭐ Stars", "ru": "⭐ Звёзды"}, "Telegram-юзернейм отримувача": {"en": "Recipient's Telegram username", "ru": "Telegram-юзернейм получателя"}, "Скільки зірок вивести": {"en": "How many stars to withdraw", "ru": "Сколько звёзд вывести"}, "від 50": {"en": "from 50", "ru": "от 50"}, "Мінімум — 50 зірок.": {"en": "Minimum is 50 stars.", "ru": "Минимум — 50 звёзд."}, "Подати заявку на вивід зірок": {"en": "Request star withdrawal", "ru": "Подать заявку на вывод звёзд"}, "Скільки Robux отримати": {"en": "How many Robux to receive", "ru": "Сколько Robux получить"}, "від 30": {"en": "from 30", "ru": "от 30"}, "ID гейм-пасу або посилання на плейс": {"en": "Game pass ID or place link", "ru": "ID гейм-пасса или ссылка на плейс"}, "наприклад, 2052545151 або посилання": {"en": "e.g. 2052545151 or a link", "ru": "например, 2052545151 или ссылка"}, "Мінімум для виводу — 30 Robux. Нік у Roblox візьметься з поля вище.": {"en": "Minimum withdrawal is 30 Robux. Your Roblox username is taken from the field above.", "ru": "Минимум для вывода — 30 Robux. Ник в Roblox берётся из поля выше."}, "Подати заявку на вивід Robux": {"en": "Request Robux withdrawal", "ru": "Подать заявку на вывод Robux"}, "Подайте заявку — адмін купить ваш гейм-пас у Roblox і Robux надійдуть вам": {"en": "Submit a request — the admin buys your game pass on Roblox and you receive the Robux", "ru": "Подайте заявку — админ купит ваш гейм-пасс в Roblox, и Robux поступят вам"}, "📖 Як створити гейм-пас і скопіювати посилання": {"en": "📖 How to create a game pass and copy the link", "ru": "📖 Как создать гейм-пасс и скопировать ссылку"}, "Скасувати": {"en": "Cancel", "ru": "Отмена"}, "Підтвердити": {"en": "Confirm", "ru": "Подтвердить"}, "Вкажіть свій нік у Roblox": {"en": "Enter your Roblox username", "ru": "Укажите свой ник в Roblox"}, "🐻‍❄️ Вкажіть свій нік у Roblox": {"en": "🐻‍❄️ Enter your Roblox username", "ru": "🐻‍❄️ Укажите свой ник в Roblox"}, "Недостатньо коштів на балансі": {"en": "Insufficient balance", "ru": "Недостаточно средств на балансе"}, "Мінімум для виводу — 50 зірок": {"en": "Minimum withdrawal is 50 stars", "ru": "Минимум для вывода — 50 звёзд"}, "Мінімальна сума виводу — 30 Robux": {"en": "Minimum withdrawal is 30 Robux", "ru": "Минимальная сумма вывода — 30 Robux"}, "Заявку на вивід зірок подано": {"en": "Star withdrawal request submitted", "ru": "Заявка на вывод звёзд подана"}, "Заявку на вивід Robux подано": {"en": "Robux withdrawal request submitted", "ru": "Заявка на вывод Robux подана"}, "Не вдалося подати заявку": {"en": "Could not submit the request", "ru": "Не удалось подать заявку"}, "Немає": {"en": "Out of stock", "ru": "Нет в наличии"}, "Купити": {"en": "Buy", "ru": "Купить"}, "Продати": {"en": "Sell", "ru": "Продать"}};
+  var I18N_DICT = {"Завантаження…":{"en":"Loading…","ru":"Загрузка…"},"Ваш баланс": {"en": "Your balance", "ru": "Ваш баланс"}, "Історія балансу ▾": {"en": "Balance history ▾", "ru": "История баланса ▾"}, "Ринок для своїх": {"en": "A market for friends", "ru": "Рынок для своих"}, "Магазин": {"en": "Shop", "ru": "Магазин"}, "Продаж": {"en": "Sell", "ru": "Продажа"}, "Вивід": {"en": "Withdraw", "ru": "Вывод"}, "Адмін": {"en": "Admin", "ru": "Админ"}, "Купівля списує Robux і додає предмет у ваш інвентар": {"en": "Buying spends Robux and adds the item to your inventory", "ru": "Покупка списывает Robux и добавляет предмет в ваш инвентарь"}, "🔍 Пошук товару...": {"en": "🔍 Search items...", "ru": "🔍 Поиск товара..."}, "За замовчуванням": {"en": "Default", "ru": "По умолчанию"}, "За назвою (А-Я)": {"en": "By name (A-Z)", "ru": "По названию (А-Я)"}, "Ціна: спочатку дешеві": {"en": "Price: low to high", "ru": "Цена: сначала дешёвые"}, "Ціна: спочатку дорогі": {"en": "Price: high to low", "ru": "Цена: сначала дорогие"}, "Продаж своїх предметів": {"en": "Sell your items", "ru": "Продажа своих предметов"}, "Заявка йде адміну на підтвердження, після цього Robux нарахуються на баланс": {"en": "Your request goes to the admin for approval, then Robux are added to your balance", "ru": "Заявка уходит админу на подтверждение, после чего Robux зачисляются на баланс"}, "Мій інвентар": {"en": "My inventory", "ru": "Мой инвентарь"}, "Моя історія продажів": {"en": "My sales history", "ru": "Моя история продаж"}, "Мої заявки на вивід": {"en": "My withdrawal requests", "ru": "Мои заявки на вывод"}, "Нік у Roblox": {"en": "Roblox username", "ru": "Ник в Roblox"}, "наприклад, CoolBear123": {"en": "e.g. CoolBear123", "ru": "например, CoolBear123"}, "Зберегти і продовжити": {"en": "Save and continue", "ru": "Сохранить и продолжить"}, "Він потрібен, щоб адмін знав, кому купувати/продавати та видавати Robux. Без ніку купівля й продаж недоступні.": {"en": "The admin needs it to know who to buy from / sell to and send Robux. Without a username, buying and selling are unavailable.", "ru": "Он нужен, чтобы админ знал, кому покупать/продавать и выдавать Robux. Без ника покупка и продажа недоступны."}, "Вкажіть свій нік перед подачею заявки — він збережеться для наступних разів.": {"en": "Enter your username before submitting — it will be saved for next time.", "ru": "Укажите свой ник перед подачей заявки — он сохранится на будущее."}, "🔗 Запросіть друга": {"en": "🔗 Invite a friend", "ru": "🔗 Пригласите друга"}, "За кожного друга, який зайде за вашим посиланням і вкаже свій нік, ви отримаєте бонус.": {"en": "You get a bonus for every friend who joins via your link and sets a username.", "ru": "За каждого друга, который зайдёт по вашей ссылке и укажет свой ник, вы получите бонус."}, "Скопіювати посилання": {"en": "Copy link", "ru": "Скопировать ссылку"}, "💸 Вивід коштів": {"en": "💸 Withdraw", "ru": "💸 Вывод средств"}, "⭐ Зірки": {"en": "⭐ Stars", "ru": "⭐ Звёзды"}, "Telegram-юзернейм отримувача": {"en": "Recipient's Telegram username", "ru": "Telegram-юзернейм получателя"}, "Скільки зірок вивести": {"en": "How many stars to withdraw", "ru": "Сколько звёзд вывести"}, "від 50": {"en": "from 50", "ru": "от 50"}, "Мінімум — 50 зірок.": {"en": "Minimum is 50 stars.", "ru": "Минимум — 50 звёзд."}, "Подати заявку на вивід зірок": {"en": "Request star withdrawal", "ru": "Подать заявку на вывод звёзд"}, "Скільки Robux отримати": {"en": "How many Robux to receive", "ru": "Сколько Robux получить"}, "від 30": {"en": "from 30", "ru": "от 30"}, "ID гейм-пасу або посилання на плейс": {"en": "Game pass ID or place link", "ru": "ID гейм-пасса или ссылка на плейс"}, "наприклад, 2052545151 або посилання": {"en": "e.g. 2052545151 or a link", "ru": "например, 2052545151 или ссылка"}, "Мінімум для виводу — 30 Robux. Нік у Roblox візьметься з поля вище.": {"en": "Minimum withdrawal is 30 Robux. Your Roblox username is taken from the field above.", "ru": "Минимум для вывода — 30 Robux. Ник в Roblox берётся из поля выше."}, "Подати заявку на вивід Robux": {"en": "Request Robux withdrawal", "ru": "Подать заявку на вывод Robux"}, "Подайте заявку — адмін купить ваш гейм-пас у Roblox і Robux надійдуть вам": {"en": "Submit a request — the admin buys your game pass on Roblox and you receive the Robux", "ru": "Подайте заявку — админ купит ваш гейм-пасс в Roblox, и Robux поступят вам"}, "📖 Як створити гейм-пас і скопіювати посилання": {"en": "📖 How to create a game pass and copy the link", "ru": "📖 Как создать гейм-пасс и скопировать ссылку"}, "Скасувати": {"en": "Cancel", "ru": "Отмена"}, "Підтвердити": {"en": "Confirm", "ru": "Подтвердить"}, "Вкажіть свій нік у Roblox": {"en": "Enter your Roblox username", "ru": "Укажите свой ник в Roblox"}, "🐻‍❄️ Вкажіть свій нік у Roblox": {"en": "🐻‍❄️ Enter your Roblox username", "ru": "🐻‍❄️ Укажите свой ник в Roblox"}, "Недостатньо коштів на балансі": {"en": "Insufficient balance", "ru": "Недостаточно средств на балансе"}, "Мінімум для виводу — 50 зірок": {"en": "Minimum withdrawal is 50 stars", "ru": "Минимум для вывода — 50 звёзд"}, "Мінімальна сума виводу — 30 Robux": {"en": "Minimum withdrawal is 30 Robux", "ru": "Минимальная сумма вывода — 30 Robux"}, "Заявку на вивід зірок подано": {"en": "Star withdrawal request submitted", "ru": "Заявка на вывод звёзд подана"}, "Заявку на вивід Robux подано": {"en": "Robux withdrawal request submitted", "ru": "Заявка на вывод Robux подана"}, "Не вдалося подати заявку": {"en": "Could not submit the request", "ru": "Не удалось подать заявку"}, "Немає": {"en": "Out of stock", "ru": "Нет в наличии"}, "Купити": {"en": "Buy", "ru": "Купить"}, "Продати": {"en": "Sell", "ru": "Продать"}};
   var I18N_LANGS = { uk: "🇺🇦", en: "🇬🇧", ru: "🇷🇺" };
   var I18N_NAMES = { uk: "Українська", en: "English", ru: "Русский" };
   var I18N_BASE = JSON.parse(JSON.stringify(I18N_DICT));
-  var I18N_EXTRA = ["Введіть свій нік у Roblox", "Вивід доступний лише при підключенні до Firebase", "Вкажіть ID гейм-пасу або посилання на плейс", "Вкажіть коректний юзернейм Telegram (від 5 символів)", "Вкажіть назву відмітки", "Вкажіть назву магазину", "Вкажіть назву товару", "Вкажіть свій нік у Roblox", "Вкажіть суму", "Відмітку видалено", "Відмітку збережено", "Заявку відхилено", "Заявку на продаж подано, очікує підтвердження адміна", "Заявку подано", "Курс має бути більшим за 0", "Курси збережено", "Магазин видалено", "Магазин перейменовано", "Мінімальна сума виводу — 30 Robux", "Мінімум для виводу — 50 зірок", "Не вдалося видалити", "Не вдалося видалити магазин", "Не вдалося видати Robux", "Не вдалося відхилити", "Не вдалося додати відмітку", "Не вдалося додати магазин", "Не вдалося додати товар", "Не вдалося зберегти", "Не вдалося зберегти баланс", "Не вдалося змінити порядок", "Не вдалося купити", "Не вдалося обробити продаж", "Не вдалося оновити заявку", "Не вдалося подати заявку", "Не вдалося прочитати це зображення", "Не вдалося увімкнути музику — перевірте, що файл bgm.mp3 лежить поруч з index.html", "Недостатньо коштів на балансі", "Недостатньо товару в наявності", "Немає зʼєднання з базою даних", "Порядок магазинів змінено", "Посилання скопійовано", "Посилання ще не налаштоване", "Спочатку створіть магазин", "Товар видалено"];
+  var I18N_LANGS_BASE = Object.assign({}, I18N_LANGS), I18N_NAMES_BASE = Object.assign({}, I18N_NAMES);
+  var I18N_EXTRA = ["Введіть свій нік у Roblox", "Вивід доступний лише при підключенні до Firebase", "Вкажіть ID гейм-пасу або посилання на плейс", "Вкажіть коректний юзернейм Telegram (від 5 символів)", "Вкажіть свій нік у Roblox", "Заявку на продаж подано, очікує підтвердження адміна", "Заявку подано", "Мінімальна сума виводу — 30 Robux", "Мінімум для виводу — 50 зірок", "Не вдалося купити", "Не вдалося подати заявку", "Не вдалося увімкнути музику — перевірте, що файл bgm.mp3 лежить поруч з index.html", "Недостатньо коштів на балансі", "Недостатньо товару в наявності", "Посилання скопійовано", "Посилання ще не налаштоване"];
   var i18nRemote = { langs: {}, dict: {} };
   var i18nFirstVisit = false;
   var i18nLang = "uk";
@@ -2220,6 +2236,22 @@
     var tl = ((window.Telegram && Telegram.WebApp && Telegram.WebApp.initDataUnsafe && Telegram.WebApp.initDataUnsafe.user && Telegram.WebApp.initDataUnsafe.user.language_code) || "uk").slice(0, 2);
     i18nLang = tl === "ru" ? "ru" : (I18N_LANGS[tl] && tl !== "uk" ? tl : (tl === "uk" ? "uk" : "en"));
   }
+  // ===== екран завантаження: ховається, коли прийшли магазини, товари й баланс =====
+  var loadPending = { shops: 1, buy: 1, sell: 1, wallet: 1 };
+  var splashEl = document.getElementById("splash");
+  (function(){ var lg = document.querySelector(".brand .mark img"); if (lg) document.getElementById("splashLogo").src = lg.src; })();
+  function hideSplash(){
+    if (!splashEl) return;
+    var el = splashEl; splashEl = null;
+    el.classList.add("hide");
+    setTimeout(function(){ el.remove(); }, 400);
+  }
+  function loadStep(name){
+    delete loadPending[name];
+    if (!Object.keys(loadPending).length) hideSplash();
+  }
+  setTimeout(hideSplash, 8000);
+  if (localMode) hideSplash();
   function i18nSkip(n){ var el = n.nodeType === 1 ? n : n.parentNode; return !el || !!(el.closest && el.closest("#screen-admin, script, style")); }
   function i18nText(n){
     if (i18nSkip(n)) return;
@@ -2284,8 +2316,9 @@
     var d = JSON.parse(JSON.stringify(I18N_BASE));
     Object.keys(i18nRemote.dict || {}).forEach(function(k){ d[k] = Object.assign({}, d[k] || {}, i18nRemote.dict[k]); });
     I18N_DICT = d;
+    I18N_LANGS = Object.assign({}, I18N_LANGS_BASE); I18N_NAMES = Object.assign({}, I18N_NAMES_BASE);
     Object.keys(i18nRemote.langs || {}).forEach(function(c){
-      var l = i18nRemote.langs[c] || {}; I18N_LANGS[c] = l.flag || "🌐"; I18N_NAMES[c] = l.name || c;
+      var l = i18nRemote.langs[c] || {}; I18N_LANGS[c] = l.flag || I18N_LANGS[c] || "🌐"; I18N_NAMES[c] = l.name || I18N_NAMES[c] || c;
     });
     var st = ""; try { st = localStorage.getItem("lang") || ""; } catch(e){}
     if (st && I18N_LANGS[st]) i18nLang = st;
@@ -2295,25 +2328,26 @@
     renderLangAdmin();
   }
   function i18nOnRemote(data){
-    var langs = data.langs || {}; 
-    // прибрати мови, яких вже немає на сервері
-    Object.keys(i18nRemote.langs || {}).forEach(function(c){ if (!langs[c]){ delete I18N_LANGS[c]; delete I18N_NAMES[c]; } });
-    i18nRemote = { langs: langs, dict: data.dict || {} };
+    i18nRemote = { langs: data.langs || {}, dict: data.dict || {} };
     i18nRebuild();
   }
 
-  function i18nPhrases(){
+  function i18nCollectDom(){
     var seen = {}, out = [];
     function add(t){ t = (t || "").trim(); if (t && t.length < 400 && /[А-Яа-яІіЇїЄєҐґ]/.test(t) && !seen[t]){ seen[t] = 1; out.push(t); } }
-    Object.keys(I18N_DICT).forEach(add); I18N_EXTRA.forEach(add);
     var w = document.createTreeWalker(document.body, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT, null), n;
     while ((n = w.nextNode())){
       if (i18nSkip(n)) continue;
-      if (n.nodeType === 3) add(n.__uk !== undefined ? n.__uk : n.nodeValue);
-      else ["placeholder", "title", "aria-label"].forEach(function(a){
-        if (n.hasAttribute("data-uk-" + a)) add(n.getAttribute("data-uk-" + a)); else if (n.hasAttribute(a)) add(n.getAttribute(a));
-      });
+      if (n.nodeType === 3) add(n.nodeValue);
+      else ["placeholder", "title", "aria-label"].forEach(function(a){ if (n.hasAttribute(a)) add(n.getAttribute(a)); });
     }
+    return out;
+  }
+  // лише те, що є в самому інтерфейсі гравця (знімок до появи даних) + фрази з коду
+  var I18N_STATIC = i18nCollectDom();
+  function i18nPhrases(){
+    var seen = {}, out = [];
+    I18N_STATIC.concat(Object.keys(I18N_BASE), I18N_EXTRA).forEach(function(t){ if (!seen[t]){ seen[t] = 1; out.push(t); } });
     return out;
   }
   var trPending = {};
@@ -2323,10 +2357,17 @@
     list.innerHTML = "";
     Object.keys(I18N_LANGS).forEach(function(c){
       var row = document.createElement("div"); row.className = "lang-admin-row";
-      row.innerHTML = '<span class="la-name"></span><span class="la-code"></span>';
-      row.querySelector(".la-name").textContent = I18N_LANGS[c] + " " + (I18N_NAMES[c] || c);
+      row.innerHTML = '<input class="la-flag" maxlength="8" style="width:52px; flex:0 0 52px;"><input class="la-nm" maxlength="30" style="flex:1; min-width:0;"><span class="la-code"></span><button class="item-action">Зберегти</button>';
+      row.querySelector(".la-flag").value = I18N_LANGS[c];
+      row.querySelector(".la-nm").value = I18N_NAMES[c] || c;
       row.querySelector(".la-code").textContent = c;
-      if (i18nRemote.langs && i18nRemote.langs[c]){
+      row.querySelector(".item-action").addEventListener("click", function(){
+        var nm = row.querySelector(".la-nm").value.trim(), fl = row.querySelector(".la-flag").value.trim() || "🌐";
+        if (!nm){ showToast("Вкажіть назву мови"); return; }
+        var o = { langs: {} }; o.langs[c] = { flag: fl, name: nm };
+        db.collection("settings").doc("languages").set(o, { merge: true }).then(function(){ showToast("Мову збережено"); }).catch(function(){ showToast("Не вдалося зберегти"); });
+      });
+      if (!I18N_LANGS_BASE[c]){
         var del = document.createElement("button"); del.className = "item-action danger"; del.textContent = "Видалити";
         del.addEventListener("click", function(){
           showConfirm("Видалити мову " + (I18N_NAMES[c] || c) + " разом із перекладами?", function(){
