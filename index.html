@@ -310,6 +310,9 @@
   .bg-prev { height:64px; border-radius:12px; margin:6px 0 8px; background:linear-gradient(145deg, hsl(210 80% 62%), hsl(250 75% 42%)); }
   .bg-actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:8px; align-items:center; }
   button.icon-file-label { font:inherit; font-size:.76rem; cursor:pointer; }
+  .ord-btns { display:flex; flex-direction:column; gap:3px; flex-shrink:0; }
+  .ord-btn { width:30px; height:22px; border:none; border-radius:7px; background:var(--surface2); color:var(--ink); font-size:.7rem; cursor:pointer; }
+  .ord-btn:disabled { opacity:.3; cursor:default; }
 </style>
 </head>
 <body>
@@ -935,7 +938,8 @@
     shops.forEach(function(shop){
       var row = document.createElement("div");
       row.className = "shop-admin-row";
-      row.innerHTML = '<input value="">' +
+      row.innerHTML = '<div class="ord-btns"><button type="button" class="ord-btn" title="Вище">▲</button><button type="button" class="ord-btn" title="Нижче">▼</button></div>' +
+        '<input value="">' +
         '<button class="item-action">Зберегти</button>' +
         '<button class="item-action danger">Видалити</button>';
       row.querySelector("input").value = shop.name;
@@ -946,6 +950,10 @@
         saveShop(shop.id, name);
       });
       btns[1].addEventListener("click", function(){ deleteShop(shop.id); });
+      var idx = shops.indexOf(shop), ob = row.querySelectorAll(".ord-btn");
+      ob[0].disabled = idx === 0; ob[1].disabled = idx === shops.length - 1;
+      ob[0].addEventListener("click", function(){ moveShop(idx, -1); });
+      ob[1].addEventListener("click", function(){ moveShop(idx, 1); });
       list.appendChild(row);
     });
   }
@@ -1677,11 +1685,21 @@
       if (currentShopId === id) currentShopId = null;
     }).catch(function(){ showToast("Не вдалося видалити магазин"); });
   }
+  function moveShop(idx, dir){
+    if (localMode || !db){ showToast("Немає зʼєднання з базою даних"); return; }
+    var j = idx + dir;
+    if (j < 0 || j >= shops.length) return;
+    var arr = shops.slice(), t = arr[idx]; arr[idx] = arr[j]; arr[j] = t;
+    var batch = db.batch();
+    arr.forEach(function(sh, i){ batch.update(db.collection("shops").doc(sh.id), { order: i }); });
+    batch.commit().then(function(){ showToast("Порядок магазинів змінено"); })
+      .catch(function(){ showToast("Не вдалося змінити порядок"); });
+  }
   function addNewShop(){
     if (localMode || !db){ showToast("Немає зʼєднання з базою даних"); return; }
     var name = document.getElementById("newShopName").value.trim();
     if (!name){ showToast("Вкажіть назву магазину"); return; }
-    db.collection("shops").add({ name: name }).then(function(ref){
+    db.collection("shops").add({ name: name, order: Date.now() }).then(function(ref){
       document.getElementById("newShopName").value = "";
       if (!currentShopId) currentShopId = ref.id;
       showToast("Магазин додано: " + name);
@@ -2096,7 +2114,8 @@
     }, function(){});
 
     db.collection("shops").onSnapshot(function(snap){
-      shops = snap.docs.map(function(d){ var v = d.data() || {}; return { id: d.id, name: v.name || "Магазин" }; });
+      shops = snap.docs.map(function(d, i){ var v = d.data() || {}; return { id: d.id, name: v.name || "Магазин", order: typeof v.order === "number" ? v.order : 1e15 + i }; })
+        .sort(function(a, b){ return a.order - b.order; });
       if (!currentShopId || !shops.some(function(s){ return s.id === currentShopId; })){
         currentShopId = shops.length ? shops[0].id : null;
       }
